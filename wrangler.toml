@@ -70,6 +70,16 @@ database_name = "lectures-after-dark-newsletter"
 database_id = "1cb121e7-46fd-4610-8214-96f37551faed"
 migrations_dir = "worker/migrations"
 
+[[queues.producers]]
+queue = "lectures-after-dark-form-notifications"
+binding = "FORM_NOTIFICATIONS"
+
+[[queues.consumers]]
+queue = "lectures-after-dark-form-notifications"
+max_batch_size = 10
+max_batch_timeout = 2
+max_retries = 5
+
 [[send_email]]
 name = "EMAIL"
 allowed_sender_addresses = ["contact-form@mail.lecturesafterdark.ca"]

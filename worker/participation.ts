@@ -1,8 +1,9 @@
 import { validateParticipation as validateFields, type ParticipationKind } from './participation-fields.ts';
 import { handleContentRequest, type ContentEnv, type EventData } from './content.ts';
 import { notionSubmission } from './participation-notion.ts';
+import { notifyParticipation, type FormMailEnv } from './participation-email.ts';
 
-export interface ParticipationEnv extends ContentEnv {
+export interface ParticipationEnv extends ContentEnv, FormMailEnv {
   NOTION_API_KEY?: string;
   PARTICIPATION_RATE_LIMITER?: RateLimit;
   SITE_URL?: string;
@@ -70,6 +71,7 @@ export async function handleParticipation(request: Request, env: ParticipationEn
       eventName = event.title;
     } catch { return reply('Events are temporarily unavailable. Your feedback was not saved.', 503); }
   }
+  let pageId: string;
   try {
     const response = await fetch('https://api.notion.com/v1/pages', {
       method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(8000),
@@ -81,6 +83,14 @@ export async function handleParticipation(request: Request, env: ParticipationEn
     if (!response.ok) return reply('Your submission was not saved. Please try again later.', 502);
     const result = await response.json() as { object?: string; id?: string };
     if (result.object !== 'page' || !result.id || !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(result.id)) return reply('Could not confirm your submission. Please contact the team before retrying.', 502);
-    return Response.json({ saved: true, reference: result.id, message: 'Saved in Notion for review.' }, { status: 201, headers: { 'cache-control': 'no-store' } });
+    pageId = result.id;
   } catch { return reply('Could not confirm your submission. Please contact the team before retrying.', 503); }
+
+  // Once saved, never invite a second submission because mail failed.
+  try {
+    await notifyParticipation(env, pageId, data, eventName);
+  } catch {
+    console.error('Participation notification failed after Notion save', { pageId });
+  }
+  return Response.json({ saved: true, reference: pageId, message: 'Saved in Notion for review.' }, { status: 201, headers: { 'cache-control': 'no-store' } });
 }

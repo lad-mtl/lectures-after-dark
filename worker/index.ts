@@ -1,5 +1,6 @@
 import { handleNewsletterSignup, type NewsletterEnv as BrevoEnv } from './brevo-signup.ts';
 import { handleParticipation, type ParticipationEnv } from './participation.ts';
+import { handleFormNotifications } from './participation-email.ts';
 import { handleContentRequest, refreshScheduledEvents } from "./content";
 import { handleContactRequest, type ContactEnv } from "./contact";
 import { handleUnsubscribe } from "./unsubscribe";
@@ -66,6 +67,8 @@ export default {
 
     return assetResponse;
   },
+
+  queue: handleFormNotifications,
 
   async scheduled(controller: ScheduledController, env: Env): Promise<void> {
     if (controller.cron === "*/5 * * * *") await refreshScheduledEvents(env);

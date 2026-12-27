@@ -42,7 +42,7 @@ function normalizeText(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
 }
 
-function escapeHtml(value: string) {
+export function escapeHtml(value: string) {
   return value
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
@@ -51,7 +51,7 @@ function escapeHtml(value: string) {
     .replaceAll("'", "&#39;");
 }
 
-function isValidEmail(value: string) {
+export function isValidEmail(value: string) {
   return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 }
 
@@ -83,7 +83,7 @@ async function isWithinContactRateLimit(request: Request, email: string, env: Co
   return ipOutcome.success && emailOutcome.success;
 }
 
-function contactSender(configured: string): string | EmailAddress {
+export function contactSender(configured: string): string | EmailAddress {
   const namedAddress = configured.match(/^(.+?)\s*<([^<>]+)>$/);
   if (!namedAddress) return configured;
 

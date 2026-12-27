@@ -31,6 +31,7 @@ export function SiteLayout() {
             <NavLink to="/events">Events</NavLink>
             <NavLink to="/speakers">Speakers</NavLink>
             <NavLink to="/topics">Topics</NavLink>
+            <NavLink to="/groups">Groups</NavLink>
             <NavLink className="lad-button" to="/get-involved">
               Get involved
             </NavLink>
@@ -48,6 +49,7 @@ export function SiteLayout() {
           </div>
           <nav aria-label="Footer navigation">
             <Link to="/about">About Us</Link>
+            <Link to="/groups">Group bookings</Link>
 
             <a
               href="https://www.instagram.com/lecturesafterdark/"

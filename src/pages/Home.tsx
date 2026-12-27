@@ -11,6 +11,20 @@ import { Involvement } from "../components/Involvement";
 import { filterEvents } from "../lib/siteContent";
 import { eventDate } from "../lib/eventDates";
 
+function GroupBookingsSection() {
+  return (
+    <section className="lad-intro">
+      <div>
+        <h2>Planning a night out together?</h2>
+        <p>Book seats at a public lecture or host a private talk for your team.</p>
+      </div>
+      <Link className="lad-button" to="/groups">
+        Plan a group night →
+      </Link>
+    </section>
+  );
+}
+
 export default function Home() {
   const state = useEvents();
   const upcoming = filterEvents(state.events, {
@@ -28,10 +42,13 @@ export default function Home() {
   const ready = !state.loading && !state.error;
   if (!ready || (state.stale && !state.events.length)) {
     return (
-      <div className="lad-container lad-section">
-        <h1>What’s next at Lectures After Dark</h1>
-        <ContentState {...state} stale={false} />
-        <EventbriteCTA />
+      <div className="lad-container">
+        <div className="lad-section">
+          <h1>What’s next at Lectures After Dark</h1>
+          <ContentState {...state} stale={false} />
+          <EventbriteCTA />
+        </div>
+        <GroupBookingsSection />
       </div>
     );
   }
@@ -117,6 +134,7 @@ export default function Home() {
             </p>
           )}
         </section>
+        <GroupBookingsSection />
         <section className="lad-discover">
           <div>
             <h2>The people behind the ideas</h2>

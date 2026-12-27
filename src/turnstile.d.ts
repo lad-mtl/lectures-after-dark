@@ -6,6 +6,7 @@ declare global {
       render: (container: HTMLElement, options: {
         sitekey: string;
         action: string;
+        size?: 'normal' | 'compact';
         theme: 'dark' | 'light' | 'auto';
         callback: (token: string) => void;
         'expired-callback': () => void;

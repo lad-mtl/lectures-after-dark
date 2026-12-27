@@ -3,6 +3,7 @@ import { lazy, Suspense } from "react";
 import { Navigate, Routes, Route } from "react-router-dom";
 import { SiteLayout } from "./components/SiteLayout";
 import { PageHeader } from "./components/PageHeader";
+import GroupBookings from "./pages/GroupBookings";
 import Home from "./pages/Home";
 import { Events, EventDetail } from "./pages/Events";
 import { Speakers } from "./pages/Speakers";
@@ -28,6 +29,7 @@ export default function App() {
       />
       <Route element={<SiteLayout />}>
         <Route index element={<Home />} />
+        <Route path="groups" element={<GroupBookings />} />
         <Route path="events" element={<Events />} />
         <Route path="events/:id" element={<EventDetail />} />
         <Route path="speakers" element={<Speakers />} />

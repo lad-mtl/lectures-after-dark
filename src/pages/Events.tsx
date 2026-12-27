@@ -57,7 +57,8 @@ export function Events() {
   return (
     <div className="lad-container">
       <PageHeader eyebrow="THE LAD ARCHIVE" title="Nights worth revisiting.">
-        Explore the talks, people, and ideas we’ve brought together.
+        Explore the talks, people, and ideas we’ve brought together.{" "}
+        <Link className="lad-inline-link" to="/groups">Plan a group night →</Link>
       </PageHeader>
       <div className="lad-tabs" aria-label="Event period">
         <button

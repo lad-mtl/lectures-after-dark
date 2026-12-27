@@ -1,0 +1,206 @@
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1.8fr;
+  gap: clamp(40px, 6vw, 92px);
+  align-items: start;
+  padding-block: 64px 88px;
+}
+.intro header {
+  padding: 0 0 32px;
+}
+.intro header h1 {
+  font-size: clamp(44px, 4.6vw, 64px);
+  line-height: 1.04;
+  letter-spacing: -0.055em;
+  margin: 0 0 24px;
+  text-wrap: balance;
+}
+.intro header p {
+  font-size: 17px;
+  color: #56483f;
+}
+.aside img {
+  width: 100%;
+  aspect-ratio: 1.4;
+  border-radius: 14px;
+  object-fit: cover;
+  margin-bottom: 20px;
+}
+.aside p {
+  font-size: 14px;
+}
+.form {
+  min-width: 0;
+}
+.options,
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 18px;
+}
+.options {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border: 0;
+  row-gap: 10px;
+}
+.options label {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-content: start;
+  gap: 6px;
+  border: 1px solid #d6cbbe;
+  border-radius: 14px;
+  background: #fffcf7;
+  padding: 22px;
+  cursor: pointer;
+}
+.options label:hover {
+  border-color: #867466;
+}
+.options input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.options label:has(:focus-visible) {
+  outline: 3px solid #a74200;
+  outline-offset: 4px;
+}
+.check {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border: 1px solid #b3a596;
+  border-radius: 50%;
+}
+.options input:not(:checked) ~ .check svg {
+  visibility: hidden;
+}
+.options label:has(:checked) {
+  background: #2c211b;
+  border-color: #2c211b;
+  color: #fffaf3;
+}
+.options input:checked + svg {
+  color: #ff8836;
+}
+.options input:checked ~ .check {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--ink);
+}
+.options strong,
+.detail {
+  grid-column: 1 / -1;
+}
+.options strong {
+  margin-top: 13px;
+  font-size: 19px;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+.detail {
+  font-size: 14px;
+  line-height: 1.45;
+  color: #685a50;
+}
+.options input:checked ~ .detail {
+  color: #e4d7cb;
+}
+.form h2 {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 34px 0 20px;
+  font-size: 21px;
+}
+.form h2::after {
+  content: "";
+  height: 1px;
+  background: #dcd2c6;
+  flex: 1;
+}
+.form :global(.lad-field) {
+  margin: 0 0 18px;
+}
+.form :global(.lad-field) label {
+  margin-bottom: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.form label span:not(.detail, .check) {
+  margin-left: 5px;
+  color: #75675a;
+  font-weight: 400;
+  font-size: 13px;
+}
+.form :global(.lad-field) :is(input:not([type="radio"]), textarea) {
+  border: 1px solid #d5cabc;
+  border-radius: 9px;
+  background: #fffcf7;
+  padding: 11px 14px;
+  min-height: 48px;
+}
+.form :global(.lad-field) textarea {
+  display: block;
+  min-height: 92px;
+}
+.form :global(.lad-field) :is(input, textarea):focus {
+  outline: 2px solid #b85008;
+  outline-offset: 1px;
+}
+.form button {
+  width: 100%;
+}
+@media (max-width: 1000px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-block: 36px 60px;
+    max-width: 720px;
+  }
+  .aside img {
+    display: none;
+  }
+  .intro header {
+    padding-bottom: 14px;
+  }
+  .intro header h1 {
+    margin-bottom: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .options,
+  .pair {
+    grid-template-columns: 1fr;
+  }
+  .options label {
+    grid-template-columns: 28px 1fr 21px;
+    gap: 4px 12px;
+    padding: 16px;
+  }
+  .options strong {
+    grid-area: 1 / 2;
+    margin: 0;
+    font-size: 17px;
+  }
+  .options label > svg {
+    grid-row: 1 / 3;
+  }
+  .detail {
+    grid-column: 2 / 4;
+  }
+  .intro header h1 {
+    font-size: 38px;
+  }
+  .intro header p {
+    font-size: 16px;
+  }
+}

@@ -4,13 +4,13 @@ export function PageHeader({
   title,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   children?: ReactNode;
 }) {
   return (
     <header className="lad-page-header">
-      <p className="lad-eyebrow">{eyebrow}</p>
+      {eyebrow && <p className="lad-eyebrow">{eyebrow}</p>}
       <h1>{title}</h1>
       {children && <p className="lad-lead">{children}</p>}
     </header>

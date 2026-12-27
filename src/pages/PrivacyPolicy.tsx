@@ -59,10 +59,10 @@ const PrivacyPolicy = () => {
                         form does not subscribe you to our newsletter.
                     </p>
 
-                    <h3>Contact requests</h3>
+                    <h3>Group bookings and contact requests</h3>
                     <p>
-                        If you previously used our contact form, we may retain your name, email address, inquiry type,
-                        subject, and message to respond to your request. The public contact page is no longer available.
+                        We use your name, email, group details and message to respond to inquiries, check availability
+                        and prepare a quote. If you book, we use your billing details to issue an invoice and confirm payment.
                     </p>
 
                     <h3>Website and security information</h3>
@@ -110,6 +110,7 @@ const PrivacyPolicy = () => {
                     <p>We use service providers that process information on our behalf, including:</p>
                     <ul>
                         <li><strong>Cloudflare</strong> for website delivery, security, Turnstile, database storage, file storage, queues, and newsletter, event-feedback, and contact-form email delivery.</li>
+                        <li><strong>Zoho Books</strong> for invoicing and <strong>Stripe</strong> for online invoice payments.</li>
                         <li><strong>Brevo</strong> for newsletter contact and list management and newsletter services.</li>
                         <li><strong>Notion</strong> for storing and reviewing participation submissions.</li>
                         <li><strong>Google Analytics</strong> for website measurement when analytics is enabled.</li>

@@ -66,6 +66,10 @@ The contact form uses Turnstile with the `contact` action. Production verifies t
 
 ## Email and stored records
 
+`POST /api/participation` saves speaker, venue, topic, feedback and volunteer submissions to Notion first. Only a confirmed page ID triggers an internal email to `core@lecturesafterdark.ca`. The `EMAIL` binding uses the existing contact sender. The applicant's email, when available and valid, is Reply-To only.
+
+Provision `lectures-after-dark-form-notifications` in the site account before deployment. Its `FORM_NOTIFICATIONS` binding is independent of newsletter signups. Limit access to the queue: it carries submitted answers and the Notion page ID. The consumer retries failed emails only, up to five times. If enqueueing fails, the Worker attempts direct delivery once. Check Worker logs for failed page IDs and use Notion for recovery; do not replay a form POST. Delivery can be duplicated after an ambiguous provider response. Verify `/lad-wordmark-ink-transparent.png` serves the official PNG over HTTPS before testing inbox delivery.
+
 The website sends consented signups to Brevo through `POST /api/newsletter/subscribe`. Configure `BREVO_API_KEY`, `BREVO_LIST_ID`, `SITE_URL` and the `NEWSLETTER_RATE_LIMITER` binding. Manage campaigns and current subscriptions in Brevo.
 
 The site Worker uses the `NEWSLETTER_DB` D1 binding for contact submissions, contact routing settings, Eventbrite refresh coordination and historical email records. Apply the migrations in `worker/migrations` when provisioning a database. The four contact settings in `app_settings` take precedence over Worker defaults. Cloudflare Email Sending delivers requests to the configured inbox.

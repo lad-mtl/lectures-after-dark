@@ -27,6 +27,13 @@ export const Events: CollectionConfig = {
     { name: 'resourcesUrl', type: 'text' },
     { name: 'speakerIds', type: 'json', admin: { description: 'Array of public Payload speaker IDs (strings).' } },
     { name: 'speakerNames', type: 'json', admin: { description: 'Array of speaker display names.' } },
+    { name: 'speakerRole', type: 'text', admin: { description: 'Shown under the speaker name, for example "Computational chemist".' } },
+    {
+      name: 'artworkUrl',
+      type: 'text',
+      label: 'Artwork URL',
+      admin: { description: 'Public URL of the transparent collage cutout for this talk.' },
+    },
     { name: 'gallery', type: 'json', admin: { description: 'Array of public image URLs.' } },
     {
       name: 'title',

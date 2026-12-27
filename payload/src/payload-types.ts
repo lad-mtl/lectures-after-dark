@@ -298,6 +298,14 @@ export interface Event {
     | boolean
     | null;
   /**
+   * Shown under the speaker name, for example "Computational chemist".
+   */
+  speakerRole?: string | null;
+  /**
+   * Public URL of the transparent collage cutout for this talk.
+   */
+  artworkUrl?: string | null;
+  /**
    * Array of public image URLs.
    */
   gallery?:
@@ -708,6 +716,8 @@ export interface EventsSelect<T extends boolean = true> {
   resourcesUrl?: T;
   speakerIds?: T;
   speakerNames?: T;
+  speakerRole?: T;
+  artworkUrl?: T;
   gallery?: T;
   title?: T;
   startsAt?: T;

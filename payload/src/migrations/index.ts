@@ -5,6 +5,7 @@ import * as migration_20261106_214957_api_keys from './20261106_214957_api_keys'
 import * as migration_20261106_224114_mcp_api_keys from './20261106_224114_mcp_api_keys'
 
 import * as migration_20261109_000001_redesign_content from './20261109_000001_redesign_content'
+import * as migration_20261227_210000_event_artwork from './20261227_210000_event_artwork'
 
 export const migrations = [
   {
@@ -36,5 +37,10 @@ export const migrations = [
     up: migration_20261109_000001_redesign_content.up,
     down: migration_20261109_000001_redesign_content.down,
     name: '20261109_000001_redesign_content',
+  },
+  {
+    up: migration_20261227_210000_event_artwork.up,
+    down: migration_20261227_210000_event_artwork.down,
+    name: '20261227_210000_event_artwork',
   },
 ]

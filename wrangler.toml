@@ -13,21 +13,10 @@ CONTACT_REQUIRE_RATE_LIMIT = "true"
 CONTACT_REQUIRE_TURNSTILE = "true"
 SITE_URL = "https://lecturesafterdark.ca"
 BREVO_LIST_ID = "2"
-NEWSLETTER_FROM_EMAIL = "Lectures After Dark <newsletter@mail.lecturesafterdark.ca>"
-NEWSLETTER_REPLY_TO = "marketing@lecturesafterdark.ca"
-NEWSLETTER_ASSET_BASE_URL = "https://newsletter-media.lecturesafterdark.ca"
-NEWSLETTER_REQUIRE_TURNSTILE = "true"
 TURNSTILE_HOSTNAMES = "lecturesafterdark.ca"
-EVENTBRITE_ORGANIZER_ID = "121002246833"
 # Scheduled website refresh discovers this organization by exact name (cached 24h).
 # Optional EVENTBRITE_ORGANIZATION_ID must be a separately verified organization ID.
-# Organizer ID stays newsletter-only.
 EVENTBRITE_ORGANIZATION_NAME = "Lectures After Dark"
-EVENTBRITE_SEND_DELAY_MINUTES = "10"
-EVENT_FEEDBACK_ENABLED = "true"
-EVENT_FEEDBACK_SEND_HOUR = "10"
-EVENT_FEEDBACK_FORM_URL = "https://round-tub-61e.notion.site/98f0b85f82298298b2080186e375c0ab"
-EVENT_FEEDBACK_FROM_EMAIL = "Lectures After Dark <feedback@mail.lecturesafterdark.ca>"
 
 [[services]]
 binding = "PAYLOAD_CMS"
@@ -81,32 +70,9 @@ database_name = "lectures-after-dark-newsletter"
 database_id = "1cb121e7-46fd-4610-8214-96f37551faed"
 migrations_dir = "worker/migrations"
 
-[[queues.producers]]
-queue = "lectures-after-dark-newsletter"
-binding = "NEWSLETTER_QUEUE"
-
-[[queues.consumers]]
-queue = "lectures-after-dark-newsletter"
-max_batch_size = 10
-max_retries = 5
-
-[[queues.consumers]]
-queue = "lectures-after-dark-email-events"
-max_batch_size = 10
-max_retries = 5
-
-[[r2_buckets]]
-bucket_name = "lectures-after-dark-newsletter-assets"
-binding = "NEWSLETTER_ASSETS"
-
 [[send_email]]
 name = "EMAIL"
-allowed_sender_addresses = [
-  "newsletter@mail.lecturesafterdark.ca",
-  "feedback@mail.lecturesafterdark.ca",
-  "contact-form@mail.lecturesafterdark.ca",
-]
+allowed_sender_addresses = ["contact-form@mail.lecturesafterdark.ca"]
 
 [triggers]
-# Keep legacy newsletter/feedback every minute; website content is independent.
-crons = ["* * * * *", "*/5 * * * *"]
+crons = ["*/5 * * * *"]

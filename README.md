@@ -37,7 +37,7 @@ The Worker expects these variables and bindings:
 - `PAYLOAD_CMS`: production service binding to the separate `lectures-after-dark-cms` Worker
 - `EVENTBRITE_API_BASE_URL`: optional Eventbrite API base URL, defaults to `https://www.eventbriteapi.com/v3`
 - `EVENTBRITE_PRIVATE_TOKEN`: Eventbrite private token used for server-side event reads
-- `EVENTBRITE_ORGANIZER_ID`: optional Eventbrite organizer/account ID. The Worker auto-discovers it from the token when omitted.
+- `EVENTBRITE_ORGANIZATION_ID`: optional verified organization ID for the five-minute event refresh.
 - `EVENTBRITE_ORGANIZATION_NAME`: optional exact organization name used during auto-discovery, defaults to `Lectures After Dark`
 - `EVENTBRITE_TIMEOUT_MS`: optional Eventbrite upstream timeout override
 - `INSTAGRAM_API_BASE_URL`: optional Instagram API base URL, defaults to `https://graph.instagram.com`
@@ -62,17 +62,19 @@ Public requests should flow through the Worker proxy instead of hitting Payload 
 
 ## Contact Form Protection
 
-The contact form uses the same Turnstile widget and secret as the newsletter, with the distinct `contact` action. Production verifies the token action and hostname in the Worker, then applies the `CONTACT_RATE_LIMITER` binding at five verified submissions per minute for both the source IP and normalized email address. Set `CONTACT_REQUIRE_TURNSTILE=true` and `CONTACT_REQUIRE_RATE_LIMIT=true` in production; local defaults remain optional in `.dev.vars.example`.
+The contact form uses Turnstile with the `contact` action. Production verifies the token action and hostname in the Worker, then applies the `CONTACT_RATE_LIMITER` binding at five verified submissions per minute for both the source IP and normalized email address. Set `CONTACT_REQUIRE_TURNSTILE=true` and `CONTACT_REQUIRE_RATE_LIMIT=true` in production; local defaults remain optional in `.dev.vars.example`.
 
-## Newsletter
+## Email and stored records
 
-Email operations use Cloudflare D1, Email Sending, Queues, R2, Turnstile, Cron Triggers, and Access. The dashboard at `/newsletter/admin` includes delivery metrics, a WYSIWYG/HTML newsletter campaign studio, scheduled delivery, Eventbrite post-event feedback automation, a contact-form inbox, and D1-backed runtime settings. Double opt-in, one-click unsubscribe, delivery event processing, and Eventbrite `event.published` automation remain handled by the Worker.
+The website sends consented signups to Brevo through `POST /api/newsletter/subscribe`. Configure `BREVO_API_KEY`, `BREVO_LIST_ID`, `SITE_URL` and the `NEWSLETTER_RATE_LIMITER` binding. Manage campaigns and current subscriptions in Brevo.
 
-Cloudflare resource provisioning and configuration are documented in [`docs/newsletter-setup.md`](docs/newsletter-setup.md).
+The site Worker uses the `NEWSLETTER_DB` D1 binding for contact submissions, contact routing settings, Eventbrite refresh coordination and historical email records. Apply the migrations in `worker/migrations` when provisioning a database. The four contact settings in `app_settings` take precedence over Worker defaults. Cloudflare Email Sending delivers requests to the configured inbox.
+
+Keep `NEWSLETTER_TOKEN_SECRET` for unsubscribe links in previously sent email. These links update historical D1 records. Brevo manages its own suppression list.
 
 ## Payload CMS
 
-The new Payload app lives in [`payload/`](payload/) and is deployed as a separate Cloudflare Worker through OpenNext. It has dedicated D1 and R2 bindings, so it does not share the newsletter database or asset bucket.
+The new Payload app lives in [`payload/`](payload/) and is deployed as a separate Cloudflare Worker through OpenNext. It has dedicated D1 and R2 bindings.
 
 Start it locally with:
 

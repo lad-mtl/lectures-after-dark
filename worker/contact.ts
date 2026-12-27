@@ -1,7 +1,7 @@
 import { getEmailSettings } from "./settings";
 import { verifyTurnstile } from "./turnstile";
 
-interface ContactEnv {
+export interface ContactEnv {
   EMAIL?: SendEmail;
   CONTACT_RATE_LIMITER?: RateLimit;
   CONTACT_FROM_EMAIL?: string;

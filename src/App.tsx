@@ -1,5 +1,4 @@
 import { useAnalytics } from "./hooks/useAnalytics";
-import { lazy, Suspense } from "react";
 import { Navigate, Routes, Route } from "react-router-dom";
 import { SiteLayout } from "./components/SiteLayout";
 import { PageHeader } from "./components/PageHeader";
@@ -13,20 +12,10 @@ import GetInvolved from "./pages/GetInvolved";
 import NewsletterStatus from "./pages/NewsletterStatus";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 
-const NewsletterAdmin = lazy(() => import("./pages/NewsletterAdmin"));
-
 export default function App() {
   useAnalytics();
   return (
     <Routes>
-      <Route
-        path="/newsletter/admin/*"
-        element={
-          <Suspense fallback={<p>Loading newsletter studio…</p>}>
-            <NewsletterAdmin />
-          </Suspense>
-        }
-      />
       <Route element={<SiteLayout />}>
         <Route index element={<Home />} />
         <Route path="groups" element={<GroupBookings />} />

@@ -47,8 +47,8 @@ const PrivacyPolicy = () => {
                     </p>
                     <p>
                         Records from our previous newsletter system remain stored securely, including consent,
-                        confirmation, delivery, and suppression information. Previously issued confirmation and
-                        unsubscribe links remain supported; new signups are not automatically imported into that system.
+                        confirmation, delivery, and suppression information. Unsubscribe links in older messages
+                        update those records. Use the link in your latest newsletter to manage your Brevo subscription.
                     </p>
 
                     <h3>Participation submissions</h3>
@@ -84,7 +84,7 @@ const PrivacyPolicy = () => {
                         Ticket purchases and event registrations are handled by Eventbrite. Payment and attendee
                         information entered on Eventbrite is collected under Eventbrite&apos;s privacy policy. We may
                         receive event-management information that Eventbrite makes available to organizers, including
-                        check-in status and attendee email addresses used to request feedback after an event.
+                        check-in status and attendee email addresses.
                     </p>
                 </section>
 
@@ -94,7 +94,6 @@ const PrivacyPolicy = () => {
                         <li>Send event announcements and newsletter content you requested.</li>
                         <li>Manage subscriptions, process unsubscribe requests, and honor previously issued confirmation links.</li>
                         <li>Respond to questions, speaker proposals, and partnership inquiries.</li>
-                        <li>Ask checked-in attendees for feedback about the event they attended.</li>
                         <li>Operate, secure, troubleshoot, and improve our website and services.</li>
                         <li>Understand website performance and audience engagement.</li>
                         <li>Manage events and comply with legal, regulatory, and anti-spam obligations.</li>
@@ -109,7 +108,7 @@ const PrivacyPolicy = () => {
                     <h2>4. Service providers and disclosures</h2>
                     <p>We use service providers that process information on our behalf, including:</p>
                     <ul>
-                        <li><strong>Cloudflare</strong> for website delivery, security, Turnstile, database storage, file storage, queues, and newsletter, event-feedback, and contact-form email delivery.</li>
+                        <li><strong>Cloudflare</strong> for website delivery, security, Turnstile, database storage, file storage, and contact email delivery.</li>
                         <li><strong>Zoho Books</strong> for invoicing and <strong>Stripe</strong> for online invoice payments.</li>
                         <li><strong>Brevo</strong> for newsletter contact and list management and newsletter services.</li>
                         <li><strong>Notion</strong> for storing and reviewing participation submissions.</li>
@@ -141,8 +140,7 @@ const PrivacyPolicy = () => {
                         above and for legal, security, and record-keeping obligations. Newsletter records are generally
                         retained while your subscription is active. After an unsubscribe, bounce, or complaint, we may
                         retain limited suppression information to ensure we do not send further messages. Event-feedback
-                        delivery records are retained only as needed to deliver the request, diagnose delivery issues,
-                        and maintain opt-out, bounce, or complaint suppressions. Contact correspondence is retained as
+                        delivery records help us honor past opt-outs and track bounces and complaints. Contact correspondence is retained as
                         needed to address the inquiry and maintain appropriate records.
                     </p>
                 </section>

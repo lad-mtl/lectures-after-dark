@@ -37,7 +37,7 @@ Wrangler supplies local D1 and R2 bindings through `wrangler.local.jsonc`. Keepi
 
 ## Cloudflare resources
 
-The bindings in `wrangler.jsonc` are separate from the newsletter resources configured by the root Worker:
+The bindings in `wrangler.jsonc` are separate from the site Worker resources:
 
 | Binding  | Resource name                   | Purpose                              |
 | -------- | ------------------------------- | ------------------------------------ |

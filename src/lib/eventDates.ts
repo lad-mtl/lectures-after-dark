@@ -11,19 +11,36 @@ export function refreshEventDates<T extends { startsAt: string; isPast: boolean 
   });
 }
 
-export function eventDate(event: EventData) {
+type StartsAt = Pick<EventData, "startsAt">;
+
+function formatInMontreal(event: StartsAt, options: Intl.DateTimeFormatOptions) {
   if (!Number.isFinite(Date.parse(event.startsAt))) return "";
   return new Intl.DateTimeFormat("en-CA", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
+    ...options,
     timeZone: "America/Toronto",
   }).format(new Date(event.startsAt));
 }
 
-export function eventYear(event: Pick<EventData, "startsAt">) {
-  if (!Number.isFinite(Date.parse(event.startsAt))) return "";
-  return new Intl.DateTimeFormat("en-CA", {
-    year: "numeric", timeZone: "America/Toronto",
-  }).format(new Date(event.startsAt));
+export function eventDate(event: StartsAt) {
+  return formatInMontreal(event, { day: "numeric", month: "short", year: "numeric" });
+}
+
+export function eventYear(event: StartsAt) {
+  return formatInMontreal(event, { year: "numeric" });
+}
+
+export function eventMonth(event: StartsAt) {
+  return formatInMontreal(event, { month: "long" });
+}
+
+export function eventWeekday(event: StartsAt) {
+  return formatInMontreal(event, { weekday: "short" });
+}
+
+export function eventMonthShort(event: StartsAt) {
+  return formatInMontreal(event, { month: "short" });
+}
+
+export function eventDay(event: StartsAt) {
+  return formatInMontreal(event, { day: "numeric" });
 }

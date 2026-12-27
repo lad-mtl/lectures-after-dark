@@ -34,6 +34,7 @@
 - Frontend hooks in `src/hooks/useContent.ts` call `/api/content/<resource>` only.
 - Worker content routes live in `worker/content.ts`; current routes include `speakers`, `venues`, `speaker-page`, `venue-page`, `faq`, `team-members`, `events`, and `instagram`.
 - Routes normalize Payload REST responses and refresh KV snapshots on success; on upstream failure they return stale `CONTENT_CACHE` snapshots when available.
+- Lineup rows show `speakerNames`, `speakerRole` and `artworkUrl` from the Payload event whose `eventbriteUrl` matches the Eventbrite event. Without artwork the row shows the brand asterisk. The January 2027 cutouts are in `public/images/talks/`; enter full `https://lecturesafterdark.ca/images/talks/...` URLs, because relative ones resolve against the CMS host.
 - Payload models are the `speakers`, `venues`, `team-members`, `events`, and `instagram-posts` collections plus the `faq`, `speaker-page`, and `venue-page` globals.
 - Contact form settings are Worker env vars (`CONTACT_FROM_EMAIL`, `CONTACT_CORE_EMAIL`, `CONTACT_MARKETING_EMAIL`) and delivery uses the Cloudflare `EMAIL` binding.
 

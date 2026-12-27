@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { SpeakerData } from "../types/content";
 import { ContentState } from "../components/ContentState";
-import { Involvement } from "../components/Involvement";
+import { ActionCard } from "../components/ActionCard";
 import { PageHeader } from "../components/PageHeader";
 import { Portrait } from "../components/Portrait";
 import { SpeakerDialog } from "../components/SpeakerDialog";
@@ -26,7 +26,6 @@ export function Speakers() {
   return (
     <div className="lad-container">
       <PageHeader
-        eyebrow="THE PEOPLE BEHIND THE IDEAS"
         title="Meet our speakers."
       >
         Researchers and practitioners who have shared their work with us.
@@ -66,10 +65,10 @@ export function Speakers() {
             <span>
               <strong>{speaker.name}</strong>
               {speaker.topic && (
-                <span className="lad-eyebrow">{speaker.topic}</span>
+                <span className="lad-label">{speaker.topic}</span>
               )}
             </span>
-            <span className="lad-row-action">View speaker →</span>
+            <span className="lad-row-action">View speaker</span>
           </button>
         ))}
       </div>
@@ -80,11 +79,11 @@ export function Speakers() {
             : "Speaker profiles will appear here."}
         </p>
       )}
-      <Involvement
+      <ActionCard
         title="Have something to share?"
         text="Pitch a talk for a curious, non-specialist audience."
         to="/get-involved/speaker"
-        action="Apply to speak →"
+        action="Apply to speak"
       />
       <SpeakerDialog speaker={selected} onClose={() => setSelected(null)} />
     </div>

@@ -8,7 +8,7 @@ export function EventbriteCTA({ eventUrl }: { eventUrl?: string | null }) {
       target="_blank"
       rel="noreferrer"
     >
-      Get tickets on Eventbrite ↗
+      Get tickets on Eventbrite
     </a>
   );
 }

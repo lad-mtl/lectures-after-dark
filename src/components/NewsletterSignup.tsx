@@ -2,6 +2,21 @@ import { submitNewsletter } from "../lib/submitNewsletter";
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 
+const newsletterReasons = [
+  {
+    title: "New talks as they’re announced",
+    text: "The question, the speaker and the date, with a link to tickets.",
+  },
+  {
+    title: "News from Lectures After Dark",
+    text: "What we’re planning next and how to be part of it.",
+  },
+  {
+    title: "Free, and easy to leave",
+    text: "Unsubscribe whenever you like.",
+  },
+];
+
 export function NewsletterSignup() {
   const [status, setStatus] = useState<"idle" | "pending" | "success" | "error">("idle");
   const [message, setMessage] = useState("");
@@ -31,18 +46,28 @@ export function NewsletterSignup() {
   }
 
   return (
-    <section id="newsletter" className="lad-newsletter" aria-labelledby="newsletter-title">
+    <section id="newsletter" className="lad-band lad-newsletter" aria-labelledby="newsletter-title">
       <div>
-        <p className="lad-eyebrow">STAY IN THE LOOP</p>
-        <h2 id="newsletter-title">Your next night out, in your inbox.</h2>
-        <p>Get new talk announcements and Lectures After Dark news.</p>
+        <h2 id="newsletter-title">Your next good question, in your inbox</h2>
+        <p className="lad-lead">
+          Be there when the next lineup lands. We’ll send you a note for the curious whenever there’s something new to come out for.
+        </p>
+        <ul className="lad-ruled-list">
+          {newsletterReasons.map((reason) => (
+            <li key={reason.title}>
+              <strong>{reason.title}</strong>
+              {reason.text}
+            </li>
+          ))}
+        </ul>
       </div>
       <form onSubmit={submit} aria-label="Newsletter signup" aria-busy={status === "pending"}>
+        <img className="lad-newsletter-art" src="/images/talks/words-plane.webp" alt="" width={480} height={480} loading="lazy" />
         <label htmlFor="newsletter-email">Email address</label>
         <div className="lad-newsletter-fields">
           <input id="newsletter-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" maxLength={254} required disabled={status === "pending"} />
           <button className="lad-button" type="submit" disabled={status === "pending"}>
-            {status === "pending" ? "Subscribing…" : "Subscribe"}
+            {status === "pending" ? "Subscribing…" : "Keep me posted"}
           </button>
         </div>
         <div className="lad-sr-only" aria-hidden="true">

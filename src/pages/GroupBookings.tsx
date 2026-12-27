@@ -232,7 +232,7 @@ function BookingForm({ onSent }: { onSent: () => void }) {
         </p>
       )}
       <button className="lad-button" disabled={!token || sending}>
-        {sending ? "Sending…" : "Request a quote →"}
+        {sending ? "Sending…" : "Request a quote"}
       </button>
     </form>
   );
@@ -241,13 +241,12 @@ function BookingForm({ onSent }: { onSent: () => void }) {
 export default function GroupBookings() {
   const [sent, setSent] = useState(false);
   return (
-    <div className={`lad-container ${styles.layout}`}>
-      <div className={styles.intro}>
-        <PageHeader title="Bring the whole table.">
-          We'll email you a quote, then send one invoice for the group once you
-          approve it. We'll confirm your booking after payment.
-        </PageHeader>
-
+    <div className="lad-container">
+      <PageHeader title="Bring the whole table.">
+        We'll email you a quote, then send one invoice for the group once you
+        approve it. We'll confirm your booking after payment.
+      </PageHeader>
+      <div className={styles.layout}>
         <aside className={styles.aside}>
           <img src="/images/lad-home-audience.webp" alt="" />
           <p>
@@ -256,11 +255,10 @@ export default function GroupBookings() {
               className="lad-inline-link"
               href="mailto:core@lecturesafterdark.ca?subject=Group%20booking"
             >
-              Contact the team →
+              Contact the team
             </a>
           </p>
         </aside>
-      </div>
       {sent ? (
         <section className="lad-success" role="status">
           <h2>Request sent.</h2>
@@ -272,6 +270,7 @@ export default function GroupBookings() {
       ) : (
         <BookingForm onSent={() => setSent(true)} />
       )}
+      </div>
     </div>
   );
 }

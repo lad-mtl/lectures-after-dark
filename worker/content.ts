@@ -66,6 +66,8 @@ export interface EventData {
   resourcesUrl?: string | null;
   speakerIds?: string[];
   speakerNames?: string[];
+  speakerRole?: string | null;
+  artworkUrl?: string | null;
   gallery?: string[];
 }
 
@@ -293,10 +295,6 @@ function formatMoney(amount?: EventbriteMoney | null) {
     return null;
   }
 
-  if (amount.display?.trim()) {
-    return amount.display.trim();
-  }
-
   const currency = amount.currency?.trim();
   const majorValue = amount.major_value?.trim();
 
@@ -307,11 +305,12 @@ function formatMoney(amount?: EventbriteMoney | null) {
       return new Intl.NumberFormat("en-CA", {
         style: "currency",
         currency,
+        minimumFractionDigits: Number.isInteger(parsed) ? 0 : 2,
       }).format(parsed);
     }
   }
 
-  return null;
+  return amount.display?.trim() || null;
 }
 
 function formatPriceLabel(event: EventbriteEvent) {
@@ -327,7 +326,7 @@ function formatPriceLabel(event: EventbriteEvent) {
   const maximum = formatMoney(event.ticket_availability?.maximum_ticket_price);
 
   if (minimum && maximum && minimum !== maximum) {
-    return `${minimum} - ${maximum}`;
+    return `${minimum} to ${maximum}`;
   }
 
   return minimum ?? "See tickets";

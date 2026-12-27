@@ -10,8 +10,7 @@ const PrivacyPolicy = () => {
 
     return (
         <div className={styles.page}>
-            <header className={styles.hero}>
-                <p className={styles.eyebrow}>Your information</p>
+            <header className={`${styles.hero} lad-dark`}>
                 <h1>Privacy Policy</h1>
                 <p className={styles.updated}>Effective November 9, 2026</p>
             </header>

@@ -76,6 +76,8 @@ export interface PublicEvent extends EventData {
   topic?: string | null;
   speakerIds?: string[];
   speakerNames?: string[];
+  speakerRole?: string | null;
+  artworkUrl?: string | null;
   recordingUrl?: string | null;
   resourcesUrl?: string | null;
   gallery?: string[];

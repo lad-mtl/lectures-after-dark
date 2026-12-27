@@ -1,121 +1,44 @@
-.page {
-    min-height: 100vh;
-    background:
-        radial-gradient(circle at 50% 0%, rgba(61, 43, 31, 0.4), transparent 30rem),
-        var(--midnight);
-    color: var(--cream);
-}
-
 .hero {
-    padding: clamp(4rem, 10vw, 7rem) clamp(1rem, 4vw, 2rem) clamp(2.5rem, 6vw, 4rem);
-    text-align: center;
-    border-bottom: 1px solid var(--border-color);
+  padding: clamp(40px, 6vw, 80px) max(5vw, 20px);
+  text-align: center;
 }
-
-.eyebrow {
-    margin-bottom: 0.65rem;
-    color: var(--amber);
-    font-family: var(--font-headline);
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-}
-
-.hero h1 {
-    margin-bottom: 0.75rem;
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
-    line-height: 1.05;
-}
-
 .updated {
-    color: var(--text-secondary);
-    font-size: 0.9rem;
+  margin-top: 12px;
 }
-
 .content {
-    width: min(820px, calc(100% - 2rem));
-    margin: 0 auto;
-    padding: clamp(2.5rem, 7vw, 5rem) 0 clamp(4rem, 9vw, 7rem);
+  width: min(760px, 100% - 40px);
+  margin: 0 auto;
+  padding-block: clamp(32px, 6vw, 72px);
 }
-
 .content section {
-    padding: clamp(1.5rem, 4vw, 2.25rem) 0;
-    border-bottom: 1px solid rgba(245, 240, 232, 0.1);
+  padding-block: clamp(24px, 4vw, 36px);
+  border-bottom: 1px solid var(--rule);
 }
-
 .content section:last-child {
-    border-bottom: 0;
+  border-bottom: 0;
 }
-
-.intro {
-    padding-top: 0 !important;
-}
-
 .intro p {
-    color: var(--cream);
-    font-family: var(--font-serif);
-    font-size: clamp(1.1rem, 2.4vw, 1.3rem);
-    line-height: 1.8;
+  font-size: 20px;
 }
-
 .content h2 {
-    margin-bottom: 1rem;
-    color: var(--cream);
-    font-size: clamp(1.45rem, 4vw, 2rem);
-    line-height: 1.25;
+  margin-bottom: 16px;
+  font-size: clamp(26px, 4vw, 34px);
 }
-
 .content h3 {
-    margin: 1.5rem 0 0.55rem;
-    color: var(--gold);
-    font-size: 1rem;
-    letter-spacing: 0.06em;
+  margin: 24px 0 8px;
+  font: 700 17px/1.4 var(--font-body);
 }
-
-.content p,
-.content li {
-    color: var(--text-secondary);
-    font-size: 1rem;
-    line-height: 1.8;
-}
-
 .content p + p {
-    margin-top: 1rem;
+  margin-top: 16px;
 }
-
 .content ul {
-    margin: 0.75rem 0 1.25rem;
-    padding-left: 1.4rem;
-    list-style: disc;
+  margin: 12px 0 20px;
+  padding-left: 24px;
+  list-style: disc;
 }
-
 .content li {
-    padding-left: 0.35rem;
-    margin-bottom: 0.55rem;
+  margin-bottom: 8px;
 }
-
 .content a {
-    color: var(--amber-light);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.content a:hover {
-    color: var(--cream);
-}
-
-.content strong {
-    color: var(--cream);
-}
-
-@media (max-width: 600px) {
-    .content {
-        width: min(100% - 1.5rem, 820px);
-    }
-
-    .content p,
-    .content li {
-        font-size: 0.96rem;
-    }
+  text-decoration: underline;
 }

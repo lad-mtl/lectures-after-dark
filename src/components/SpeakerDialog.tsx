@@ -49,12 +49,11 @@ export function SpeakerDialog({
           >
             ×
           </button>
-          <p className="lad-eyebrow">THE PEOPLE BEHIND THE IDEAS</p>
           <div className="lad-speaker-heading">
             <Portrait person={speaker} />
             <h2 id="speaker-title">{speaker.name}</h2>
           </div>
-          {speaker.topic && <p className="lad-eyebrow">{speaker.topic}</p>}
+          {speaker.topic && <p className="lad-label">{speaker.topic}</p>}
           <p className="lad-bio">
             {speaker.bio || "Explore their ideas and past talks."}
           </p>
@@ -65,7 +64,7 @@ export function SpeakerDialog({
                 target="_blank"
                 rel="noreferrer"
               >
-                Website ↗
+                Website
               </a>
             )}
             {safeUrl(speaker.linkedin) && (
@@ -74,7 +73,7 @@ export function SpeakerDialog({
                 target="_blank"
                 rel="noreferrer"
               >
-                LinkedIn ↗
+                LinkedIn
               </a>
             )}
           </div>
@@ -83,7 +82,7 @@ export function SpeakerDialog({
             to={`/events?search=${encodeURIComponent(speaker.name)}`}
             onClick={onClose}
           >
-            Browse past talks →
+            Browse past talks
           </Link>
         </div>
       )}

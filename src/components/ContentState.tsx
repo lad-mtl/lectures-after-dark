@@ -16,7 +16,7 @@ export function ContentState({
           className="lad-text-button"
           onClick={() => window.location.reload()}
         >
-          Retry →
+          Retry
         </button>
       </div>
     );

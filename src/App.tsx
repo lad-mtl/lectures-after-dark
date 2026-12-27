@@ -46,7 +46,7 @@ export default function App() {
           path="*"
           element={
             <div className="lad-container">
-              <PageHeader eyebrow="LECTURES AFTER DARK" title="Page not found.">
+              <PageHeader title="Page not found.">
                 Explore the events, speakers, and ideas from the navigation
                 above.
               </PageHeader>

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import type { TopicData } from "../types/content";
 import { topicCategories } from "../data/topicCategories";
 import { ContentState } from "../components/ContentState";
-import { Involvement } from "../components/Involvement";
+import { ActionCard } from "../components/ActionCard";
 import { PageHeader } from "../components/PageHeader";
 import { useContent } from "../hooks/useContent";
 function TopicLinks({ topics }: { topics: TopicData[] }) {
@@ -25,7 +25,6 @@ export function Topics() {
   return (
     <div className="lad-container">
       <PageHeader
-        eyebrow="FOLLOW YOUR CURIOSITY"
         title="What have we explored?"
       >
         A different way into the archive. Pick a topic to find its talks and
@@ -37,7 +36,7 @@ export function Topics() {
           const matchingTopics = topics.filter((topic) => topic.category === category.value);
           return (
             <details className="lad-topic-category" key={category.value}>
-              <summary><span aria-hidden="true">{category.emoji}</span> {category.title}</summary>
+              <summary>{category.title}</summary>
               <div className="lad-topic-category-content">
                 <p>{category.description}</p>
                 {matchingTopics.length ? <TopicLinks topics={matchingTopics} /> : !state.loading && !state.error && <p>No topics in this category yet.</p>}
@@ -57,10 +56,10 @@ export function Topics() {
           Topics will appear here as talks are added to the archive.
         </p>
       )}
-      <Involvement
+      <ActionCard
         title="What should we talk about next?"
         text="You don’t need to be a speaker to have a good question."
-        action="Suggest a topic →"
+        action="Suggest a topic"
         to="/get-involved/topic"
       />
     </div>

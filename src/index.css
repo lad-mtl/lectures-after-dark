@@ -1,59 +1,20 @@
-:root {
-  /* Color Palette */
-  --midnight: #1a1612;
-  --warm-brown: #3D2B1F;
-  --amber: #FF6F00;
-  --amber-light: #FF8833;
-  --cream: #F5F0E8;
-  --cream-dark: #D4C7B8;
-  --gold: #CC9966;
-  --card-bg: #2A1F1A;
-
-  /* Functional Colors */
-  --bg-primary: var(--midnight);
-  --bg-secondary: var(--warm-brown);
-  --text-primary: var(--cream);
-  --text-secondary: var(--cream-dark);
-  --accent: var(--amber);
-  --border-color: rgba(245, 240, 232, 0.1);
-
-  /* Typography */
-  --font-headline: 'Oswald', sans-serif;
-  --font-serif: 'Playfair Display', serif;
-  --font-body: 'Inter', sans-serif;
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
 }
 
 body {
-  font-family: var(--font-body);
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  line-height: 1.6;
+  background-color: #35251e;
   -webkit-font-smoothing: antialiased;
-}
-
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-headline);
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
 }
 
 a {
   text-decoration: none;
   color: inherit;
-  transition: all 0.3s ease;
 }
 
-ul {
+ul,
+ol {
   list-style: none;
 }
 
@@ -61,129 +22,4 @@ img {
   max-width: 100%;
   height: auto;
   display: block;
-}
-
-video {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Global Utilities */
-.container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 clamp(1rem, 4vw, 2rem);
-}
-
-.section-padding {
-  padding: clamp(3rem, 8vw, 6rem) 0;
-}
-
-/* Button Styles - Global for reuse */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(0.875rem, 2vw, 1rem) clamp(1.5rem, 3vw, 2rem);
-  font-family: var(--font-headline);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  border-radius: 2px;
-  /* Sharper edges for premium feel */
-  min-height: 48px;
-  /* Touch-friendly minimum size */
-}
-
-.btn-primary {
-  background-color: var(--amber);
-  color: var(--midnight);
-  border: 1px solid var(--amber);
-}
-
-.btn-primary:hover {
-  background-color: transparent;
-  color: var(--amber);
-}
-
-.btn-outline {
-  background-color: transparent;
-  color: var(--cream);
-  border: 1px solid var(--cream);
-}
-
-.btn-outline:hover {
-  background-color: rgba(245, 240, 232, 0.1);
-}
-
-/* Mobile-specific touch improvements */
-@media (hover: none) and (pointer: coarse) {
-  .btn:hover {
-    /* Disable hover effects on touch devices */
-    background-color: inherit;
-    color: inherit;
-  }
-
-  .btn:active {
-    transform: scale(0.98);
-    opacity: 0.9;
-  }
-}
-
-/* Editor Settings Panel Styles */
-.settings-panel-content input[type="text"],
-.settings-panel-content input[type="number"],
-.settings-panel-content input[type="email"],
-.settings-panel-content input[type="url"],
-.settings-panel-content textarea,
-.settings-panel-content select {
-  width: 100%;
-  padding: 8px 10px !important;
-  font-size: 14px !important;
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 6px !important;
-  background: #ffffff !important;
-  color: #1e293b !important;
-  outline: none !important;
-  box-sizing: border-box !important;
-  font-family: var(--font-body) !important;
-}
-
-.settings-panel-content input[type="text"]:focus,
-.settings-panel-content input[type="number"]:focus,
-.settings-panel-content input[type="email"]:focus,
-.settings-panel-content input[type="url"]:focus,
-.settings-panel-content textarea:focus,
-.settings-panel-content select:focus {
-  border-color: #3b82f6 !important;
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1) !important;
-}
-
-.settings-panel-content label {
-  display: block !important;
-  margin-bottom: 6px !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  color: #475569 !important;
-}
-
-@media (max-width: 480px) {
-  .section-padding {
-    padding: 2.5rem 0;
-  }
-}
-
-@media (min-width: 481px) and (max-width: 768px) {
-  .section-padding {
-    padding: 4rem 0;
-  }
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-  .section-padding {
-    padding: 5rem 0;
-  }
 }

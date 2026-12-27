@@ -1,6 +1,6 @@
 import type { TeamMemberData } from "../types/content";
 import { ContentState } from "../components/ContentState";
-import { Involvement } from "../components/Involvement";
+import { ActionCard } from "../components/ActionCard";
 import { PageHeader } from "../components/PageHeader";
 import { Portrait } from "../components/Portrait";
 import { useContent } from "../hooks/useContent";
@@ -9,7 +9,6 @@ export function About() {
   return (
     <div className="lad-container lad-about-page">
       <PageHeader
-        eyebrow="ABOUT US / LECTURES AFTER DARK"
         title={"Taking learning\nout of the lecture hall."}
       />
       <section className="lad-about-copy">
@@ -31,7 +30,7 @@ export function About() {
               <Portrait person={person} />
               <div>
                 <h3>{person.name}</h3>
-                {person.title && <p className="lad-eyebrow">{person.title}</p>}
+                {person.title && <p className="lad-label">{person.title}</p>}
                 {person.description && <p>{person.description}</p>}
               </div>
             </article>
@@ -41,7 +40,12 @@ export function About() {
           <p>Meet the team at our next night.</p>
         )}
       </section>
-      <Involvement />
+      <ActionCard
+        title="Help shape the next night"
+        text="Give a talk, host us at your venue, or suggest an idea you’d like to hear about."
+        to="/get-involved"
+        action="Get involved"
+      />
     </div>
   );
 }

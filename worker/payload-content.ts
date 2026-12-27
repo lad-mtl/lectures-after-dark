@@ -19,9 +19,10 @@ function normalize(value: unknown, kind: Kind, base: string): Document {
   const result: Document = { id: String(doc.id) };
   if (kind === 'events') {
     result.eventbriteUrl = text(doc.eventbriteUrl);
-    for (const key of ['description', 'topic', 'recordingUrl', 'resourcesUrl']) result[key] = text(doc[key]);
+    for (const key of ['description', 'topic', 'recordingUrl', 'resourcesUrl', 'speakerRole']) result[key] = text(doc[key]);
     result.speakerIds = strings(doc.speakerIds);
     result.speakerNames = strings(doc.speakerNames);
+    result.artworkUrl = media(doc.artworkUrl, base);
     result.gallery = Array.isArray(doc.gallery) ? doc.gallery.map(x => media(x, base)).filter(Boolean) : [];
     return result;
   }

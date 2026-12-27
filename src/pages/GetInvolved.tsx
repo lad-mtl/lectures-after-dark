@@ -88,7 +88,6 @@ function ParticipationForm({
   return (
     <div className="lad-container">
       <PageHeader
-        eyebrow={`GET INVOLVED / ${spec.label.toUpperCase()}`}
         title={spec.title}
       >
         {spec.description}
@@ -110,8 +109,7 @@ function ParticipationForm({
         </nav>
         {status === "success" ? (
           <section className="lad-success" role="status">
-            <p className="lad-eyebrow">THANK YOU</p>
-            <h2>Saved for review.</h2>
+            <h2>Thank you. It’s saved for review.</h2>
             <p>
               Your{" "}
               {kind === "speaker"

@@ -1,155 +1,118 @@
 import { Link } from "react-router-dom";
-import { SocialStats } from "../components/SocialStats";
+import { ActionCard, type ActionCardProps } from "../components/ActionCard";
+import { Hero } from "../components/Hero";
 import { NewsletterSignup } from "../components/NewsletterSignup";
-import { socialStats } from "../data/socialStats";
+import { PastTalks } from "../components/PastTalks";
+import { UpcomingTalks } from "../components/UpcomingTalks";
 import { useEvents } from "../hooks/useContent";
-import { ContentState } from "../components/ContentState";
-import { EventCard } from "../components/EventCard";
-import { EventbriteCTA } from "../components/EventbriteCTA";
-import { EventImage } from "../components/EventCard";
-import { Involvement } from "../components/Involvement";
+import { lineupMonth } from "../lib/lineup";
 import { filterEvents } from "../lib/siteContent";
-import { eventDate } from "../lib/eventDates";
 
-function GroupBookingsSection() {
+const RECENT_TALKS = 4;
+
+const noFilters = { search: "", topic: "", year: "" };
+
+const eveningSteps = [
+  {
+    title: "A live talk",
+    text: "Someone who does the work explains it in plain language.",
+  },
+  {
+    title: "Your questions",
+    text: "Ask one, or just listen to everyone else’s.",
+  },
+  {
+    title: "Conversation",
+    text: "Stay and talk it over with the room.",
+  },
+];
+
+const actionCards: ActionCardProps[] = [
+  {
+    title: "Bring your people",
+    text: "Book seats together at a public lecture, or host a private talk for your team.",
+    to: "/groups",
+    action: "Plan a group night",
+    image: {
+      src: "/images/audience-bar.webp",
+      alt: "Guests seated around a bar table during a talk",
+      width: 1000,
+      height: 750,
+    },
+  },
+  {
+    title: "Help shape the next night",
+    text: "Give a talk, host us at your venue, or suggest an idea you’d like to hear about.",
+    to: "/get-involved",
+    action: "Get involved",
+    image: {
+      src: "/images/audience-listening.webp",
+      alt: "Audience members listening at a table",
+      width: 1000,
+      height: 667,
+    },
+  },
+];
+
+function EveningSection() {
   return (
-    <section className="lad-intro">
+    <section className="lad-band lad-evening">
+      <img
+        src="/images/lad-home-audience.webp"
+        alt="A speaker gesturing to a full bar at a Lectures After Dark evening"
+        width={1400}
+        height={933}
+        loading="lazy"
+      />
       <div>
-        <h2>Planning a night out together?</h2>
-        <p>Book seats at a public lecture or host a private talk for your team.</p>
+        <h2>Good company for a good question</h2>
+        <p className="lad-lead">
+          Come with friends or on your own. If the topic interests you, you’re
+          in the right room.
+        </p>
+        <ul className="lad-ruled-list">
+          {eveningSteps.map((step) => (
+            <li key={step.title}>
+              <strong>{step.title}</strong>
+              {step.text}
+            </li>
+          ))}
+        </ul>
       </div>
-      <Link className="lad-button" to="/groups">
-        Plan a group night →
-      </Link>
     </section>
   );
 }
 
 export default function Home() {
   const state = useEvents();
-  const upcoming = filterEvents(state.events, {
-    upcoming: true,
-    search: "",
-    topic: "",
-    year: "",
-  })[0];
-  const past = filterEvents(state.events, {
-    upcoming: false,
-    search: "",
-    topic: "",
-    year: "",
-  }).slice(0, 3);
-  const ready = !state.loading && !state.error;
-  if (!ready || (state.stale && !state.events.length)) {
-    return (
-      <div className="lad-container">
-        <div className="lad-section">
-          <h1>What’s next at Lectures After Dark</h1>
-          <ContentState {...state} stale={false} />
-          <EventbriteCTA />
-        </div>
-        <GroupBookingsSection />
-      </div>
-    );
-  }
+  const upcoming = filterEvents(state.events, { ...noFilters, upcoming: true });
+  const past = filterEvents(state.events, { ...noFilters, upcoming: false });
   return (
     <>
-      <div className="lad-container">
-        <ContentState {...state} stale={false} />
-        <section className="lad-home-hero">
-          <div>
-            <p className="lad-eyebrow">
-              {upcoming
-                ? "NEXT EVENT · MONTRÉAL"
-                : "MONTRÉAL · TALKS, QUESTIONS & CONVERSATION"}
-            </p>
-            <h1>
-              {upcoming ? (
-                upcoming.title
-              ) : (
-                <>
-                  Good ideas.
-                  <br />
-                  Great company.
-                </>
-              )}
-            </h1>
-            {upcoming ? (
-              <p className="lad-lead">
-                {eventDate(upcoming)} · {upcoming.timeLabel} ·{" "}
-                {upcoming.locationLabel}
-                <br />
-                {upcoming.speakerNames?.length
-                  ? `With ${upcoming.speakerNames.join(", ")}`
-                  : ""}
-                <br />
-                Join us for a night of ideas and conversation.
-              </p>
-            ) : (
-              <p className="lad-lead">
-                {ready && !state.stale ? (
-                  <>
-                    We bring researchers and curious people together for talks in
-                    bars. Explore the nights and ideas we’ve shared so far.
-                  </>
-                ) : (
-                  "Researchers, curious people, and conversations in Montréal bars."
-                )}
-              </p>
-            )}
-            <div className="lad-actions">
-              <EventbriteCTA eventUrl={upcoming?.eventbriteUrl} />
-              <Link to="/events">Browse past talks →</Link>
-            </div>
-          </div>
-          {upcoming ? (
-            <EventImage event={upcoming} className="lad-hero-image" />
-          ) : (
-            <div className="lad-hero-image">
-              <img
-                src="/images/lad-home-audience.webp"
-                alt="An audience listening to a talk in a warmly lit bar at Lectures After Dark"
-                width={1400}
-                height={933}
-              />
-            </div>
-          )}
-        </section>
-        <SocialStats stats={socialStats} />
-        <section className="lad-section">
+      <Hero month={lineupMonth(upcoming)} />
+      <UpcomingTalks
+        state={state}
+        events={upcoming}
+        className="lad-dark lad-torn"
+      />
+      <EveningSection />
+      {past.length > 0 && (
+        <section className="lad-band lad-dark">
           <div className="lad-section-heading">
-            <h2>A look back</h2>
-            <Link to="/events">All past events →</Link>
+            <h2>Recent talks</h2>
+            <Link className="lad-inline-link" to="/events">
+              See all {past.length} past talks
+            </Link>
           </div>
-          <div className="lad-event-grid">
-            {past.map((event) => (
-              <EventCard key={event.id} event={event} />
-            ))}
-          </div>
-          {ready && !past.length && (
-            <p>
-              {state.stale
-                ? "No past events in the saved listings."
-                : "Past events will appear here."}
-            </p>
-          )}
+          <PastTalks events={past.slice(0, RECENT_TALKS)} />
         </section>
-        <GroupBookingsSection />
-        <section className="lad-discover">
-          <div>
-            <h2>The people behind the ideas</h2>
-            <p>Meet the speakers who have joined us.</p>
-            <Link to="/speakers">Explore speakers →</Link>
-          </div>
-          <div>
-            <h2>Follow your curiosity</h2>
-            <p>Browse the topics we’ve explored together.</p>
-            <Link to="/topics">Explore topics →</Link>
-          </div>
-        </section>
-        <NewsletterSignup />
-        <Involvement />
-      </div>
+      )}
+      <NewsletterSignup />
+      <section className="lad-band lad-cards" aria-label="Take part">
+        {actionCards.map((card) => (
+          <ActionCard key={card.to} {...card} />
+        ))}
+      </section>
     </>
   );
 }

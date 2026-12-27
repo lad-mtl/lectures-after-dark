@@ -1,33 +1,49 @@
-import { useEffect } from "react";
-import { eventYear } from "../lib/eventDates";
+import { useEffect, useRef } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
-import { useEvents } from "../hooks/useContent";
-import type { SpeakerData, PublicEvent } from "../types/content";
-import { useContent } from "../hooks/useContent";
-import { topicCategories } from "../data/topicCategories";
-import { EventbriteCTA } from "../components/EventbriteCTA";
 import { ContentState } from "../components/ContentState";
-import { EventCard } from "../components/EventCard";
+import { NewsletterSignup } from "../components/NewsletterSignup";
 import { PageHeader } from "../components/PageHeader";
+import { PastTalks } from "../components/PastTalks";
+import { UpcomingTalks } from "../components/UpcomingTalks";
+import { topicCategories } from "../data/topicCategories";
+import { useContent, useEvents } from "../hooks/useContent";
+import { eventYear } from "../lib/eventDates";
 import {
   archiveEvents,
   eventbriteUrl,
-  type ArchiveTopic,
   filterEvents,
+  type ArchiveTopic,
 } from "../lib/siteContent";
+import type { PublicEvent, SpeakerData } from "../types/content";
 
-export function Events() {
-  const state = useEvents();
-  const speakers = useContent<SpeakerData>("speakers");
-  const topicsState = useContent<ArchiveTopic>("topics");
+const filterKeys = ["search", "topic", "category", "year"];
+
+function Archive({
+  events,
+  loading,
+  filtersUnavailable,
+}: {
+  events: PublicEvent[];
+  loading: boolean;
+  filtersUnavailable: boolean;
+}) {
   const [params, setParams] = useSearchParams();
-  const events: PublicEvent[] = archiveEvents(state.events, speakers.data, topicsState.data);
-  const upcoming = params.get("tab") === "upcoming";
+  const section = useRef<HTMLElement>(null);
   const search = params.get("search") || "";
   const topic = params.get("topic") || "";
   const year = params.get("year") || "";
   const category = params.get("category") || "";
   const oldest = params.get("sort") === "oldest";
+  const filtering = filterKeys.some((key) => params.get(key));
+  const arrivedFiltered = useRef(filtering);
+
+  // Topic and speaker links land here with a filter set, so show its results first.
+  useEffect(() => {
+    if (loading || !arrivedFiltered.current) return;
+    arrivedFiltered.current = false;
+    section.current?.scrollIntoView();
+  }, [loading]);
+
   function update(key: string, value: string) {
     setParams(
       (previous) => {
@@ -39,8 +55,9 @@ export function Events() {
       { replace: true },
     );
   }
+
   const filtered = filterEvents(events, {
-    upcoming,
+    upcoming: false,
     search,
     topic,
     category,
@@ -48,122 +65,122 @@ export function Events() {
     oldest,
   });
   const years = [
-    ...new Set(
-      events.map(eventYear),
-    ),
+    ...new Set(events.filter((event) => event.isPast).map(eventYear)),
   ]
     .sort()
     .reverse();
+
   return (
-    <div className="lad-container">
-      <PageHeader eyebrow="THE LAD ARCHIVE" title="Nights worth revisiting.">
-        Explore the talks, people, and ideas we’ve brought together.{" "}
-        <Link className="lad-inline-link" to="/groups">Plan a group night →</Link>
-      </PageHeader>
-      <div className="lad-tabs" aria-label="Event period">
-        <button
-          className={!upcoming ? "active" : ""}
-          aria-pressed={!upcoming}
-          onClick={() => update("tab", "")}
-        >
-          Past events
-        </button>
-        <button
-          className={upcoming ? "active" : ""}
-          aria-pressed={upcoming}
-          onClick={() => update("tab", "upcoming")}
-        >
-          Upcoming
-        </button>
+    <section
+      ref={section}
+      className="lad-band lad-band-continued"
+      aria-labelledby="archive-title"
+    >
+      <div className="lad-section-heading">
+        <h2 id="archive-title">Past talks</h2>
+        <p role="status">
+          {!loading &&
+            `${filtered.length} ${filtered.length === 1 ? "talk" : "talks"}`}
+        </p>
       </div>
       <div className="lad-filters">
-        <label className="lad-search">
-          <span className="lad-sr-only">
-            Search events, speakers, or topics
-          </span>
-          <input
-            type="search"
-            placeholder="Search events, speakers, or topics"
-            value={search}
-            onChange={(event) => update("search", event.target.value)}
-          />
-        </label>
-        <label>
-          <span className="lad-sr-only">Topic category</span>
-          <select
-            value={category}
-            onChange={(event) => update("category", event.target.value)}
-          >
-            <option value="">Category: All</option>
-            {topicCategories.map(({ value, title }) => (
-              <option key={value} value={value}>{title}</option>
-            ))}
-          </select>
-        </label>
-        <label>
-          <span className="lad-sr-only">Year</span>
-          <select
-            value={year}
-            onChange={(event) => update("year", event.target.value)}
-          >
-            <option value="">Year: All</option>
-            {years.map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
-        </label>
-      </div>
-      {(speakers.error || topicsState.error) && <p role="status">Some speaker or topic filters are temporarily unavailable; event titles and explicit speaker names remain searchable.</p>}
-      {topic && <p>Topic: {topic} <button className="lad-text-button" onClick={() => update("topic", "")}>Clear topic</button></p>}
-      <ContentState {...state} />
-      {(state.stale || state.error) && <EventbriteCTA />}
-      <div className="lad-result-heading">
-        {!state.loading && !state.error && (!state.stale || filtered.length > 0) && <p role="status">
-          {state.stale ? "Cached listings: " : ""}{filtered.length} {upcoming ? "upcoming" : "past"}{" "}
-          {filtered.length === 1 ? "event" : "events"}
-        </p>}
-        <label>
-          <span className="lad-sr-only">Sort events</span>
-          <select
-            value={oldest ? "oldest" : ""}
-            onChange={(event) => update("sort", event.target.value)}
-          >
-            <option value="">
-              {upcoming ? "Soonest first" : "Newest first"}
+        <input
+          className="lad-search"
+          type="search"
+          aria-label="Search past talks"
+          placeholder="Search talks, speakers or topics"
+          value={search}
+          onChange={(event) => update("search", event.target.value)}
+        />
+        <select
+          aria-label="Topic category"
+          value={category}
+          onChange={(event) => update("category", event.target.value)}
+        >
+          <option value="">All categories</option>
+          {topicCategories.map(({ value, title }) => (
+            <option key={value} value={value}>
+              {title}
             </option>
-            {!upcoming && <option value="oldest">Oldest first</option>}
-          </select>
-        </label>
+          ))}
+        </select>
+        <select
+          aria-label="Year"
+          value={year}
+          onChange={(event) => update("year", event.target.value)}
+        >
+          <option value="">All years</option>
+          {years.map((value) => (
+            <option key={value}>{value}</option>
+          ))}
+        </select>
+        <select
+          aria-label="Sort past talks"
+          value={oldest ? "oldest" : ""}
+          onChange={(event) => update("sort", event.target.value)}
+        >
+          <option value="">Newest first</option>
+          <option value="oldest">Oldest first</option>
+        </select>
       </div>
-      <div className="lad-event-list">
-        {filtered.map((event) => (
-          <EventCard key={event.id} event={event} row />
-        ))}
-      </div>
-      {!state.loading && !state.error && !state.stale && !filtered.length && (
+      {filtersUnavailable && (
+        <p role="status">
+          Some speaker or topic filters are temporarily unavailable. You can
+          still search by title.
+        </p>
+      )}
+      {topic && (
+        <p>
+          Topic: {topic}{" "}
+          <button className="lad-text-button" onClick={() => update("topic", "")}>
+            Clear topic
+          </button>
+        </p>
+      )}
+      <PastTalks events={filtered} />
+      {!loading && !filtered.length && (
         <div className="lad-empty">
-          <h2>No matching events.</h2>
-          <p>
-            {search || topic || category || year
-              ? "Try a different search or clear your filters."
-              : `Check back for ${upcoming ? "upcoming" : "past"} events.`}
-          </p>
-          {(search || topic || category || year) && (
-            <button
-              className="lad-text-button"
-              onClick={() => setParams(upcoming ? { tab: "upcoming" } : {})}
-            >
-              Clear filters →
+          <h3>No matching talks.</h3>
+          {filtering && (
+            <button className="lad-text-button" onClick={() => setParams({})}>
+              Clear filters
             </button>
           )}
         </div>
       )}
-      <p className="lad-list-end">
-        {!state.loading &&
-          !state.error && !state.stale &&
-          `Showing all ${filtered.length} ${upcoming ? "upcoming" : "past"} events`}
-      </p>
-    </div>
+    </section>
+  );
+}
+
+export function Events() {
+  const state = useEvents();
+  const speakers = useContent<SpeakerData>("speakers");
+  const topics = useContent<ArchiveTopic>("topics");
+  const events = archiveEvents(state.events, speakers.data, topics.data);
+  const upcoming = filterEvents(events, {
+    upcoming: true,
+    search: "",
+    topic: "",
+    year: "",
+  });
+  return (
+    <>
+      <div className="lad-container">
+        <PageHeader title="What’s next">
+          Pick a question and come along, with friends or on your own.
+        </PageHeader>
+        {state.stale && <ContentState {...state} />}
+      </div>
+      <UpcomingTalks state={state} events={upcoming} />
+      {!state.error && (
+        <Archive
+          events={events}
+          loading={state.loading || speakers.loading || topics.loading}
+          filtersUnavailable={speakers.error || topics.error}
+        />
+      )}
+      <NewsletterSignup />
+    </>
   );
 }
 
@@ -180,7 +197,7 @@ export function EventDetail() {
     <div className="lad-container lad-section">
       <Link to="/events">← All events</Link>
       {(state.loading || state.error) ? <ContentState {...state} /> : !event ? (
-        <PageHeader eyebrow="THE LAD ARCHIVE" title="Event not found.">
+        <PageHeader title="Event not found.">
           This event may no longer be available. Explore the archive for other nights.
         </PageHeader>
       ) : destination ? (

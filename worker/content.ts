@@ -14,6 +14,7 @@ interface CacheableResource {
 export interface SpeakerData {
   id: string;
   name: string;
+  sortSurname?: string | null;
   topic?: string | null;
   bio?: string | null;
   image?: string | null;

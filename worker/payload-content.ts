@@ -29,7 +29,7 @@ function normalize(value: unknown, kind: Kind, base: string): Document {
   const label = kind === 'topics' ? 'title' : 'name';
   if (typeof doc[label] !== 'string') throw new Error('Invalid document label');
   result[label] = doc[label];
-  const fields = kind === 'topics' ? ['description', 'sourceUrl'] : kind === 'speakers' ? ['topic', 'bio', 'imageCredit', 'twitter', 'linkedin', 'website'] : ['title', 'description', 'imageCredit', 'linkUrl', 'linkText'];
+  const fields = kind === 'topics' ? ['description', 'sourceUrl'] : kind === 'speakers' ? ['sortSurname', 'topic', 'bio', 'imageCredit', 'twitter', 'linkedin', 'website'] : ['title', 'description', 'imageCredit', 'linkUrl', 'linkText'];
   for (const key of fields) result[key] = text(doc[key]);
   if (kind === 'topics') result.category = categories.has(String(doc.category)) ? doc.category : null;
   else { result.image = media(doc.image, base); result.order = typeof doc.order === 'number' ? doc.order : 0; }

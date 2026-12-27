@@ -6,6 +6,20 @@ import { PageHeader } from "../components/PageHeader";
 import { Portrait } from "../components/Portrait";
 import { SpeakerDialog } from "../components/SpeakerDialog";
 import { useContent } from "../hooks/useContent";
+
+const byName = new Intl.Collator("en-CA", { sensitivity: "base" });
+
+function surname(speaker: SpeakerData) {
+  const preferred = speaker.sortSurname?.trim();
+  if (preferred) return preferred;
+  const name = speaker.name.trim().replace(/,?\s+(?:jr|sr|II|III|IV)\.?$/i, "");
+  return name.split(/\s+/).pop() || name;
+}
+
+function compareSpeakers(a: SpeakerData, b: SpeakerData) {
+  return byName.compare(surname(a), surname(b)) || byName.compare(a.name, b.name);
+}
+
 export function Speakers() {
   const state = useContent<SpeakerData>("speakers");
   const [search, setSearch] = useState("");
@@ -16,13 +30,15 @@ export function Speakers() {
       state.data.flatMap((speaker) => (speaker.topic ? [speaker.topic] : [])),
     ),
   ].sort();
-  const filtered = state.data.filter(
-    (speaker) =>
-      (!topic || topic === speaker.topic) &&
-      `${speaker.name} ${speaker.topic || ""} ${speaker.bio || ""}`
-        .toLowerCase()
-        .includes(search.toLowerCase().trim()),
-  );
+  const filtered = state.data
+    .filter(
+      (speaker) =>
+        (!topic || topic === speaker.topic) &&
+        `${speaker.name} ${speaker.topic || ""} ${speaker.bio || ""}`
+          .toLowerCase()
+          .includes(search.toLowerCase().trim()),
+    )
+    .sort(compareSpeakers);
   return (
     <div className="lad-container">
       <PageHeader

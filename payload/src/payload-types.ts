@@ -221,6 +221,10 @@ export interface Speaker {
   id: number;
   imageCredit?: string | null;
   name: string;
+  /**
+   * Leave blank to sort by the last word of the name. For a compound or family-first surname, enter it here (e.g. García Márquez). The displayed name stays the same.
+   */
+  sortSurname?: string | null;
   topic?: string | null;
   bio?: string | null;
   image?: string | null;
@@ -665,6 +669,7 @@ export interface TopicsSelect<T extends boolean = true> {
 export interface SpeakersSelect<T extends boolean = true> {
   imageCredit?: T;
   name?: T;
+  sortSurname?: T;
   topic?: T;
   bio?: T;
   image?: T;

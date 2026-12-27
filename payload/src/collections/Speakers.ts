@@ -28,6 +28,14 @@ export const Speakers: CollectionConfig = {
       required: true,
     },
     {
+      name: 'sortSurname',
+      label: 'Sort under',
+      type: 'text',
+      admin: {
+        description: 'Leave blank to sort by the last word of the name. For a compound or family-first surname, enter it here (e.g. García Márquez). The displayed name stays the same.',
+      },
+    },
+    {
       name: 'topic',
       type: 'text',
     },

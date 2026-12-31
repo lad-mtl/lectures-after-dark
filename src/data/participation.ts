@@ -1,3 +1,5 @@
+import { participationLimits } from "../../shared/participation.ts";
+
 export type ParticipationKind = "speaker" | "venue" | "topic" | "feedback" | "volunteer";
 export interface ParticipationField {
   name: string;
@@ -229,6 +231,11 @@ export const participationForms: Record<ParticipationKind, ParticipationForm> =
       ],
     },
   };
+export function fieldLimit(field: ParticipationField) {
+  if (field.name === "name" || field.name === "email") return participationLimits[field.name];
+  return field.type === "textarea" ? 2000 : 300;
+}
+
 export function validateParticipation(
   kind: ParticipationKind,
   values: Record<string, string>,
@@ -252,7 +259,7 @@ export function validateParticipation(
       errors[field.name] = "Enter a seated capacity between 1 and 100,000.";
     else if (value && field.type === "rating" && !/^[1-5]$/.test(value))
       errors[field.name] = "Choose a rating from 1 to 5.";
-    else if (value.length > (field.type === "textarea" ? 2000 : 300))
+    else if (value.length > fieldLimit(field))
       errors[field.name] = "Please shorten your answer.";
   }
   return errors;

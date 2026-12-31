@@ -30,8 +30,13 @@ export async function fetchEvents(signal?: AbortSignal) {
   return { events: data, ...metadata };
 }
 
-export function useContent<T>(resource: Resource): ContentState<T> {
+export function useContent<T>(resource: Resource) {
   const [state, setState] = useState<ContentState<T> & { resource: Resource }>(() => ({ ...pending<T>(), resource }));
+  const [attempt, setAttempt] = useState(0);
+  function retry() {
+    setState({ ...pending<T>(), resource });
+    setAttempt(previous => previous + 1);
+  }
   useEffect(() => {
     const controller = new AbortController();
     // Resource-keyed state prevents old data or errors appearing during navigation.
@@ -41,13 +46,13 @@ export function useContent<T>(resource: Resource): ContentState<T> {
       if (!controller.signal.aborted) setState({ ...pending<T>(), resource, loading: false, error: true });
     });
     return () => controller.abort();
-  }, [resource]);
+  }, [resource, attempt]);
   if (state.resource !== resource) {
     setState({ ...pending<T>(), resource });
-    return pending<T>();
+    return { ...pending<T>(), retry };
   }
   const { data, loading, error, stale, fetchedAt } = state;
-  return { data, loading, error, stale, fetchedAt };
+  return { data, loading, error, stale, fetchedAt, retry };
 }
 
 export function useEvents() {
@@ -70,6 +75,7 @@ export function useLineup() {
     ...state,
     events,
     upcoming,
+    speakers,
     loading: state.loading || (!state.error && (speakers.loading || topics.loading)),
     filtersUnavailable: speakers.error || topics.error,
   };

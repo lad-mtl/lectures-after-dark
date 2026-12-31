@@ -30,29 +30,59 @@ function BookingForm({ onSent }: { onSent: () => void }) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState("");
 
+  const [verificationFailed, setVerificationFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+
   useEffect(() => {
-    const script = document.querySelector(
-      'script[src*="challenges.cloudflare.com/turnstile/"]',
-    );
-    function render() {
-      if (!container.current || !window.turnstile) return;
-      widget.current = window.turnstile.render(container.current, {
-        sitekey: TURNSTILE_SITE_KEY,
-        action: "contact",
-        theme: "light",
-        size: container.current.clientWidth < 300 ? "compact" : "normal",
-        callback: setToken,
-        "expired-callback": () => setToken(""),
-        "error-callback": () => setToken(""),
-      });
+    const script = document.createElement("script");
+    let active = true;
+    const timeout = window.setTimeout(fail, 15000);
+
+    function fail() {
+      if (!active) return;
+      window.clearTimeout(timeout);
+      setToken("");
+      setVerificationFailed(true);
     }
+
+    function render() {
+      window.clearTimeout(timeout);
+      if (!active || !container.current) return;
+      if (!window.turnstile) return fail();
+      try {
+        widget.current = window.turnstile.render(container.current, {
+          sitekey: TURNSTILE_SITE_KEY,
+          action: "contact",
+          theme: "light",
+          size: container.current.clientWidth < 300 ? "compact" : "normal",
+          callback: (value) => {
+            if (!active) return;
+            setToken(value);
+            setVerificationFailed(false);
+          },
+          "expired-callback": () => setToken(""),
+          "error-callback": fail,
+        });
+      } catch {
+        fail();
+      }
+    }
+
     if (window.turnstile) render();
-    else script?.addEventListener("load", render);
+    else {
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.onload = render;
+      script.onerror = fail;
+      document.head.append(script);
+    }
     return () => {
-      script?.removeEventListener("load", render);
+      active = false;
+      window.clearTimeout(timeout);
+      script.remove();
       if (widget.current) window.turnstile?.remove(widget.current);
+      widget.current = undefined;
     };
-  }, []);
+  }, [attempt]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -220,6 +250,22 @@ function BookingForm({ onSent }: { onSent: () => void }) {
         />
       </div>
       <div ref={container} />
+      {verificationFailed && (
+        <div role="alert" className="lad-field-error">
+          Verification failed.{" "}
+          <button
+            type="button"
+            className="lad-text-button"
+            onClick={() => {
+              setVerificationFailed(false);
+              setAttempt(previous => previous + 1);
+            }}
+          >
+            Retry verification
+          </button>{" "}
+          or <a href="mailto:core@lecturesafterdark.ca?subject=Group%20booking">email the team</a>.
+        </div>
+      )}
       <p className="lad-form-privacy">
         We'll use your details to plan your booking.{" "}
         <Link className="lad-inline-link" to="/privacy">

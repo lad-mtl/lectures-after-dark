@@ -1,4 +1,4 @@
-import type { useEvents } from "../hooks/useContent";
+import type { useLineup } from "../hooks/useContent";
 import type { PublicEvent } from "../types/content";
 import { eventDay, eventMonthShort, eventWeekday } from "../lib/eventDates";
 import { isSoldOut, lineupDetails, lineupMonth } from "../lib/lineup";
@@ -24,7 +24,13 @@ function TicketLink({ event }: { event: PublicEvent }) {
   );
 }
 
-function TalkRow({ event, details }: { event: PublicEvent; details: string }) {
+interface TalkRowProps {
+  event: PublicEvent;
+  details: string;
+  fallback: string;
+}
+
+function TalkRow({ event, details, fallback }: TalkRowProps) {
   return (
     <li className="lad-talk">
       <p className="lad-talk-date">
@@ -37,7 +43,7 @@ function TalkRow({ event, details }: { event: PublicEvent; details: string }) {
           <strong>
             {event.speakerNames?.length
               ? event.speakerNames.join(", ")
-              : "Speaker to be announced"}
+              : fallback}
           </strong>
           {event.speakerRole && <span>{event.speakerRole}</span>}
           {details && <span>{details}</span>}
@@ -53,7 +59,7 @@ function Talks({
   state,
   events,
 }: {
-  state: ReturnType<typeof useEvents>;
+  state: ReturnType<typeof useLineup>;
   events: PublicEvent[];
 }) {
   if (state.loading) return <div className="lad-talks-loading" aria-busy="true" />;
@@ -79,17 +85,20 @@ function Talks({
     );
   }
   const { rowDetails } = lineupDetails(events);
+  const fallback = state.filtersUnavailable
+    ? "Speaker details temporarily unavailable"
+    : "Speaker to be announced";
   return (
     <ol className="lad-talks">
       {events.map((event) => (
-        <TalkRow key={event.id} event={event} details={rowDetails(event)} />
+        <TalkRow key={event.id} event={event} details={rowDetails(event)} fallback={fallback} />
       ))}
     </ol>
   );
 }
 
 interface UpcomingTalksProps {
-  state: ReturnType<typeof useEvents>;
+  state: ReturnType<typeof useLineup>;
   events: PublicEvent[];
   className?: string;
 }

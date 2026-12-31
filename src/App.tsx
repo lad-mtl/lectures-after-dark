@@ -1,7 +1,7 @@
 import { useAnalytics } from "./hooks/useAnalytics";
 import { Navigate, Routes, Route } from "react-router-dom";
 import { SiteLayout } from "./components/SiteLayout";
-import { PageHeader } from "./components/PageHeader";
+import { NotFound } from "./pages/NotFound";
 import GroupBookings from "./pages/GroupBookings";
 import Home from "./pages/Home";
 import { Events, EventDetail } from "./pages/Events";
@@ -42,17 +42,7 @@ export default function App() {
 
         <Route path="newsletter" element={<NewsletterStatus />} />
         <Route path="privacy" element={<PrivacyPolicy />} />
-        <Route
-          path="*"
-          element={
-            <div className="lad-container">
-              <PageHeader title="Page not found.">
-                Explore the events, speakers, and ideas from the navigation
-                above.
-              </PageHeader>
-            </div>
-          }
-        />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );

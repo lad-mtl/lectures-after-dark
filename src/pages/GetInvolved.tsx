@@ -1,25 +1,25 @@
 import { useRef, useState, type FormEvent } from "react";
 import { NavLink, useParams, useSearchParams } from "react-router-dom";
 import { ContentState } from "../components/ContentState";
+import { NotFound } from "./NotFound";
 import { PageHeader } from "../components/PageHeader";
 import { submitParticipation } from "../lib/submitParticipation";
 import { useEvents } from "../hooks/useContent";
 import {
+  fieldLimit,
   participationForms,
   validateParticipation,
   type ParticipationKind,
 } from "../data/participation";
 
 export default function GetInvolved() {
-  const { kind = "speaker" } = useParams();
+  const { kind } = useParams();
   const [params] = useSearchParams();
-  const validKind = Object.hasOwn(participationForms, kind)
-    ? (kind as ParticipationKind)
-    : "speaker";
+  if (!kind || !Object.hasOwn(participationForms, kind)) return <NotFound />;
   return (
     <ParticipationForm
-      key={validKind}
-      kind={validKind}
+      key={kind}
+      kind={kind as ParticipationKind}
       eventId={params.get("event") || ""}
     />
   );
@@ -210,7 +210,7 @@ function ParticipationForm({
                           update(field.name, event.target.value)
                         }
                         required={field.required}
-                        maxLength={2000}
+                        maxLength={fieldLimit(field)}
                         aria-invalid={Boolean(errors[field.name])}
                         aria-describedby={
                           errors[field.name] ? `${field.name}-error` : undefined
@@ -227,7 +227,7 @@ function ParticipationForm({
                           update(field.name, event.target.value)
                         }
                         required={field.required}
-                        maxLength={300}
+                        maxLength={fieldLimit(field)}
                         min={field.type === "number" ? 1 : undefined}
                         autoComplete={
                           field.name === "email"

@@ -1,3 +1,4 @@
+import { participationLimits } from "../shared/participation.ts";
 import { validateParticipation as validateFields, type ParticipationKind } from './participation-fields.ts';
 import { handleContentRequest, type ContentEnv, type EventData } from './content.ts';
 import { notionSubmission } from './participation-notion.ts';
@@ -17,7 +18,7 @@ export function validateParticipation(input: unknown): Record<string, string> | 
   const fields = Object.entries(input);
   if (fields.length > 30 || fields.some(([key, value]) => key.length > 80 || typeof value !== 'string' || value.length > 5000)) return null;
   const data = Object.fromEntries(fields.map(([key, value]) => [key, (value as string).trim()]));
-  if (!kinds.has(data.kind) || (data.name?.length ?? 0) > 160 || (data.email?.length ?? 0) > 254) return null;
+  if (!kinds.has(data.kind) || (data.name?.length ?? 0) > participationLimits.name || (data.email?.length ?? 0) > participationLimits.email) return null;
   if (Object.keys(validateFields(data.kind as ParticipationKind, data)).length) return null;
   return data;
 }

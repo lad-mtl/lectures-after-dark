@@ -5,7 +5,7 @@ import { ActionCard } from "../components/ActionCard";
 import { PageHeader } from "../components/PageHeader";
 import { Portrait } from "../components/Portrait";
 import { SpeakerDialog } from "../components/SpeakerDialog";
-import { useContent } from "../hooks/useContent";
+import { useLineup } from "../hooks/useContent";
 
 const byName = new Intl.Collator("en-CA", { sensitivity: "base" });
 
@@ -21,7 +21,7 @@ function compareSpeakers(a: SpeakerData, b: SpeakerData) {
 }
 
 export function Speakers() {
-  const state = useContent<SpeakerData>("speakers");
+  const { speakers: state, events, loading } = useLineup();
   const [search, setSearch] = useState("");
   const [topic, setTopic] = useState("");
   const [selected, setSelected] = useState<SpeakerData | null>(null);
@@ -101,7 +101,7 @@ export function Speakers() {
         to="/get-involved/speaker"
         action="Apply to speak"
       />
-      <SpeakerDialog speaker={selected} onClose={() => setSelected(null)} />
+      <SpeakerDialog speaker={selected} events={loading ? [] : events} onClose={() => setSelected(null)} />
     </div>
   );
 }

@@ -2,10 +2,12 @@ export function ContentState({
   loading,
   error,
   stale,
+  retry,
 }: {
   loading: boolean;
   error: boolean;
   stale?: boolean;
+  retry: () => void;
 }) {
   if (loading) return null;
   if (error)
@@ -14,7 +16,8 @@ export function ContentState({
         <p>Content is temporarily unavailable. Please try again.</p>
         <button
           className="lad-text-button"
-          onClick={() => window.location.reload()}
+          type="button"
+          onClick={retry}
         >
           Retry
         </button>

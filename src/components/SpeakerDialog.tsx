@@ -1,15 +1,18 @@
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import type { SpeakerData } from "../types/content";
-import { safeUrl } from "../lib/siteContent";
+import type { PublicEvent, SpeakerData } from "../types/content";
+import { eventbriteUrl, safeUrl } from "../lib/siteContent";
 import { Portrait } from "./Portrait";
 export function SpeakerDialog({
   speaker,
+  events,
   onClose,
 }: {
   speaker: SpeakerData | null;
+  events: PublicEvent[];
   onClose: () => void;
 }) {
+  const talks = speaker ? events.filter(event => event.speakerNames?.includes(speaker.name)) : [];
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (speaker) dialog.current?.showModal();
@@ -77,13 +80,23 @@ export function SpeakerDialog({
               </a>
             )}
           </div>
-          <Link
-            className="lad-button"
-            to={`/events?search=${encodeURIComponent(speaker.name)}`}
-            onClick={onClose}
-          >
-            Browse past talks
-          </Link>
+          {talks.filter(event => !event.isPast).map(event => {
+            const href = eventbriteUrl(event.eventbriteUrl);
+            return href && (
+              <a key={event.id} className="lad-button" href={href} target="_blank" rel="noreferrer">
+                View upcoming talk on Eventbrite
+              </a>
+            );
+          })}
+          {talks.some(event => event.isPast) && (
+            <Link
+              className="lad-button"
+              to={`/events?search=${encodeURIComponent(speaker.name)}`}
+              onClick={onClose}
+            >
+              Browse past talks
+            </Link>
+          )}
         </div>
       )}
     </dialog>

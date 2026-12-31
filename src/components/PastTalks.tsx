@@ -1,3 +1,4 @@
+import { Loading, PastPlaceholder } from "./Loading";
 import type { PublicEvent } from "../types/content";
 import { eventDate } from "../lib/eventDates";
 import { eventbriteUrl } from "../lib/siteContent";
@@ -27,12 +28,20 @@ function PastTalk({ event }: { event: PublicEvent }) {
   );
 }
 
-export function PastTalks({ events }: { events: PublicEvent[] }) {
+interface PastTalksProps {
+  events: PublicEvent[];
+  loading: boolean;
+  count?: number;
+}
+
+export function PastTalks({ events, loading, count = 5 }: PastTalksProps) {
   return (
-    <ol className="lad-past-talks">
-      {events.map((event) => (
-        <PastTalk key={event.id} event={event} />
-      ))}
-    </ol>
+    <Loading loading={loading} label="Loading past talks" placeholder={<PastPlaceholder count={count} />}>
+      <ol className="lad-past-talks">
+        {events.map((event) => (
+          <PastTalk key={event.id} event={event} />
+        ))}
+      </ol>
+    </Loading>
   );
 }

@@ -1,3 +1,4 @@
+import { LoadingText } from "../components/Loading";
 import { useEffect, useRef } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { ContentState } from "../components/ContentState";
@@ -38,8 +39,12 @@ function Archive({
   // Topic and speaker links land here with a filter set, so show its results first.
   useEffect(() => {
     if (loading || !arrivedFiltered.current) return;
-    arrivedFiltered.current = false;
-    section.current?.scrollIntoView();
+    // A warm cache can render the archive before the layout resets the page scroll.
+    const frame = requestAnimationFrame(() => {
+      arrivedFiltered.current = false;
+      section.current?.scrollIntoView();
+    });
+    return () => cancelAnimationFrame(frame);
   }, [loading]);
 
   function update(key: string, value: string) {
@@ -104,6 +109,7 @@ function Archive({
         </select>
         <select
           aria-label="Year"
+          disabled={loading}
           value={year}
           onChange={(event) => update("year", event.target.value)}
         >
@@ -135,7 +141,7 @@ function Archive({
           </button>
         </p>
       )}
-      <PastTalks events={filtered} />
+      <PastTalks events={filtered} loading={loading} />
       {!loading && !filtered.length && (
         <div className="lad-empty">
           <h3>No matching talks.</h3>
@@ -185,7 +191,9 @@ export function EventDetail() {
   return (
     <div className="lad-container lad-section">
       <Link to="/events">← All events</Link>
-      {(state.loading || state.error) ? <ContentState {...state} /> : !event ? (
+      {state.loading && <LoadingText>Loading talk…</LoadingText>}
+      {state.error && <ContentState {...state} />}
+      {!state.loading && !state.error && (!event ? (
         <PageHeader title="Event not found.">
           This event may no longer be available. Explore the archive for other nights.
         </PageHeader>
@@ -193,7 +201,7 @@ export function EventDetail() {
         <p role="status">Taking you to Eventbrite. <a href={destination}>Continue to {event.title} on Eventbrite</a>.</p>
       ) : (
         <div role="status"><h1>{event.title}</h1><p>The Eventbrite link for this event is unavailable.</p></div>
-      )}
+      ))}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import { Loading, LineupPlaceholder } from "./Loading";
 import type { useLineup } from "../hooks/useContent";
 import type { PublicEvent } from "../types/content";
 import { eventDay, eventMonthShort, eventWeekday } from "../lib/eventDates";
@@ -62,7 +63,6 @@ function Talks({
   state: ReturnType<typeof useLineup>;
   events: PublicEvent[];
 }) {
-  if (state.loading) return <div className="lad-talks-loading" aria-busy="true" />;
   if (state.error) {
     return (
       <>
@@ -113,9 +113,11 @@ export function UpcomingTalks({
     <section className={`lad-band ${className}`} id="lineup" aria-labelledby="lineup-title">
       <div className="lad-section-heading">
         <h2 id="lineup-title">{month ? `${month} lineup` : "Upcoming talks"}</h2>
-        <p>{lineupDetails(events).summary}</p>
+        <p>{state.loading ? "Loading talks…" : lineupDetails(events).summary}</p>
       </div>
-      <Talks state={state} events={events} />
+      <Loading loading={state.loading} label="Loading upcoming talks" placeholder={<LineupPlaceholder />}>
+        <Talks state={state} events={events} />
+      </Loading>
     </section>
   );
 }

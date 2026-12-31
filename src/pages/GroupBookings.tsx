@@ -128,6 +128,10 @@ function BookingForm({ onSent }: { onSent: () => void }) {
     if (widget.current) window.turnstile?.reset(widget.current);
   }
 
+  let submitLabel = "Request a quote";
+  if (sending) submitLabel = "Sending…";
+  else if (!token && !verificationFailed) submitLabel = "Waiting for verification…";
+
   return (
     <form className={styles.form} onSubmit={submit}>
       <fieldset className={styles.options}>
@@ -278,7 +282,7 @@ function BookingForm({ onSent }: { onSent: () => void }) {
         </p>
       )}
       <button className="lad-button" disabled={!token || sending}>
-        {sending ? "Sending…" : "Request a quote"}
+        {submitLabel}
       </button>
     </form>
   );

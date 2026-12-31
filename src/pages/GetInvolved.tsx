@@ -181,6 +181,8 @@ function ParticipationForm({
                       <select
                         id={field.name}
                         name={field.name}
+                        disabled={events.loading || events.error}
+                        aria-busy={events.loading}
                         value={values[field.name] || ""}
                         onChange={(event) =>
                           update(field.name, event.target.value)
@@ -191,7 +193,7 @@ function ParticipationForm({
                           errors[field.name] ? `${field.name}-error` : undefined
                         }
                       >
-                        <option value="">Choose an event</option>
+                        <option value="">{events.loading ? "Loading events…" : "Choose an event"}</option>
                         {events.events
                           .filter((item) => item.isPast)
                           .map((item) => (

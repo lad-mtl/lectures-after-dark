@@ -1,9 +1,11 @@
+import { LoadingText } from "../components/Loading";
 import { Link } from "react-router-dom";
 import type { TopicData } from "../types/content";
 import { topicCategories } from "../data/topicCategories";
 import { ContentState } from "../components/ContentState";
 import { ActionCard } from "../components/ActionCard";
 import { PageHeader } from "../components/PageHeader";
+import { content } from "../lib/contentCache";
 import { useContent } from "../hooks/useContent";
 function TopicLinks({ topics }: { topics: TopicData[] }) {
   return (
@@ -20,7 +22,7 @@ function TopicLinks({ topics }: { topics: TopicData[] }) {
 }
 
 export function Topics() {
-  const state = useContent<TopicData>("topics");
+  const state = useContent(content.topics);
   const topics = [...state.data].sort((a, b) => a.title.localeCompare(b.title));
   return (
     <div className="lad-container">
@@ -39,6 +41,7 @@ export function Topics() {
               <summary>{category.title}</summary>
               <div className="lad-topic-category-content">
                 <p>{category.description}</p>
+                {state.loading && <LoadingText>Loading topics…</LoadingText>}
                 {matchingTopics.length ? <TopicLinks topics={matchingTopics} /> : !state.loading && !state.error && <p>No topics in this category yet.</p>}
               </div>
             </details>

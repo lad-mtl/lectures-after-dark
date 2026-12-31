@@ -365,12 +365,107 @@
   mask: url("/images/torn-edge.svg") 50% 0 / 1600px 32px repeat-x;
 }
 
+/* Content loading */
+.lad-loading {
+  position: relative;
+  display: flow-root;
+}
+.lad-placeholder {
+  pointer-events: none;
+  user-select: none;
+}
+.lad-leaving {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: lad-fade 220ms ease-in reverse both;
+}
+.lad-entering {
+  animation: lad-fade 220ms ease-out both;
+}
+@keyframes lad-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.lad-block {
+  display: block;
+  background: currentColor;
+  opacity: 0.14;
+}
+.lad-block:not(.lad-portrait) {
+  border-radius: 3px;
+}
+.lad-person-copy {
+  flex: 1;
+}
+.lad-wrap-block {
+  display: none;
+}
+.lad-bio-block {
+  margin-top: 12px;
+  height: 94px;
+  background: repeating-linear-gradient(currentColor 0 14px, transparent 14px 26px);
+}
+.lad-lines {
+  display: grid;
+  gap: 12px;
+  padding-block: 8px;
+}
+.lad-lines .lad-block:nth-child(2) {
+  width: min(85%, 28em);
+  height: 1.2em;
+}
+.lad-lines .lad-block:last-child {
+  width: min(52%, 12em);
+  height: 0.8em;
+}
+.lad-placeholder :nth-child(even) > .lad-lines .lad-block:nth-child(2) {
+  width: min(68%, 20em);
+}
+.lad-date-block {
+  width: 48px;
+  height: 60px;
+}
+.lad-ticket-block {
+  width: 140px;
+  height: 50px;
+  background: var(--orange);
+  opacity: 0.32;
+}
+.lad-short-block {
+  width: 128px;
+  height: 16px;
+}
+.lad-loading-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-block: 12px;
+}
+.lad-loading-text::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: var(--orange);
+  mask: url("/images/lad-asterisk-ink.svg") center / contain no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lad-category-topics,
+  .lad-speaker-dialog .lad-button {
+    animation: lad-fade 220ms ease-out;
+  }
+  .lad-placeholder:not(.lad-leaving) .lad-block,
+  .lad-loading-text::before {
+    animation: lad-pulse 1.1s ease-in-out infinite alternate;
+  }
+}
+@keyframes lad-pulse {
+  to { opacity: 0.25; }
+}
+
 /* Upcoming talks */
 .lad-talks {
   border-bottom: 1.5px solid currentColor;
-}
-.lad-talks-loading {
-  min-height: 750px;
 }
 .lad-talk {
   display: grid;
@@ -952,6 +1047,18 @@
     gap: 0;
     font-size: 16px;
   }
+  .lad-talk .lad-wrap-block,
+  .lad-past-talks .lad-wrap-block {
+    display: block;
+    height: 1.2em;
+  }
+  .lad-placeholder .lad-talk .lad-lines {
+    min-height: 8em;
+    align-content: center;
+  }
+  .lad-bio-block {
+    height: 146px;
+  }
   .lad-past-talks li,
   .lad-team,
   .lad-form-layout {
@@ -993,7 +1100,22 @@
     height: 88px;
   }
 }
+@media (max-width: 360px) {
+  .lad-placeholder .lad-talk .lad-lines {
+    min-height: 11em;
+  }
+  .lad-bio-block {
+    height: 224px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .lad-entering {
+    animation: none;
+  }
+  .lad-leaving {
+    opacity: 0;
+    animation-duration: 0s;
+  }
   .lad-public * {
     transition: none !important;
   }

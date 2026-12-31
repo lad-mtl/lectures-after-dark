@@ -1,3 +1,4 @@
+import { LoadingText } from "./Loading";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import type { PublicEvent, SpeakerData } from "../types/content";
@@ -6,13 +7,15 @@ import { Portrait } from "./Portrait";
 export function SpeakerDialog({
   speaker,
   events,
+  loading,
   onClose,
 }: {
   speaker: SpeakerData | null;
   events: PublicEvent[];
+  loading: boolean;
   onClose: () => void;
 }) {
-  const talks = speaker ? events.filter(event => event.speakerNames?.includes(speaker.name)) : [];
+  const talks = speaker && !loading ? events.filter(event => event.speakerNames?.includes(speaker.name)) : [];
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     if (speaker) dialog.current?.showModal();
@@ -80,6 +83,7 @@ export function SpeakerDialog({
               </a>
             )}
           </div>
+          {loading && <LoadingText>Loading talks…</LoadingText>}
           {talks.filter(event => !event.isPast).map(event => {
             const href = eventbriteUrl(event.eventbriteUrl);
             return href && (

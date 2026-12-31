@@ -1,3 +1,4 @@
+import { Loading, PeoplePlaceholder } from "../components/Loading";
 import { useState } from "react";
 import type { SpeakerData } from "../types/content";
 import { ContentState } from "../components/ContentState";
@@ -59,6 +60,7 @@ export function Speakers() {
         <label>
           <span className="lad-sr-only">Topic</span>
           <select
+            disabled={state.loading}
             value={topic}
             onChange={(event) => setTopic(event.target.value)}
           >
@@ -69,39 +71,41 @@ export function Speakers() {
           </select>
         </label>
       </div>
-      <ContentState {...state} />
-      <div className="lad-speaker-list">
-        {filtered.map((speaker) => (
-          <button
-            className="lad-speaker-row"
-            key={speaker.id}
-            onClick={() => setSelected(speaker)}
-          >
-            <Portrait person={speaker} />
-            <span>
-              <strong>{speaker.name}</strong>
-              {speaker.topic && (
-                <span className="lad-label">{speaker.topic}</span>
-              )}
-            </span>
-            <span className="lad-row-action">View speaker</span>
-          </button>
-        ))}
-      </div>
-      {!state.loading && !state.error && !filtered.length && (
-        <p className="lad-empty">
-          {search || topic
-            ? "No speakers match your search."
-            : "Speaker profiles will appear here."}
-        </p>
-      )}
+      <Loading loading={state.loading} label="Loading speakers" placeholder={<PeoplePlaceholder />}>
+        <ContentState {...state} />
+        <div className="lad-speaker-list">
+          {filtered.map((speaker) => (
+            <button
+              className="lad-speaker-row"
+              key={speaker.id}
+              onClick={() => setSelected(speaker)}
+            >
+              <Portrait person={speaker} />
+              <span>
+                <strong>{speaker.name}</strong>
+                {speaker.topic && (
+                  <span className="lad-label">{speaker.topic}</span>
+                )}
+              </span>
+              <span className="lad-row-action">View speaker</span>
+            </button>
+          ))}
+        </div>
+        {!state.error && !filtered.length && (
+          <p className="lad-empty">
+            {search || topic
+              ? "No speakers match your search."
+              : "Speaker profiles will appear here."}
+          </p>
+        )}
+      </Loading>
       <ActionCard
         title="Have something to share?"
         text="Pitch a talk for a curious, non-specialist audience."
         to="/get-involved/speaker"
         action="Apply to speak"
       />
-      <SpeakerDialog speaker={selected} events={loading ? [] : events} onClose={() => setSelected(null)} />
+      <SpeakerDialog speaker={selected} events={events} loading={loading} onClose={() => setSelected(null)} />
     </div>
   );
 }

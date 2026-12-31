@@ -96,15 +96,15 @@ export default function Home() {
         className="lad-dark lad-torn"
       />
       <EveningSection />
-      {past.length > 0 && (
+      {(state.loading || past.length > 0) && (
         <section className="lad-band lad-dark">
           <div className="lad-section-heading">
             <h2>Recent talks</h2>
             <Link className="lad-inline-link" to="/events">
-              See all {past.length} past talks
+              {state.loading ? "See all past talks" : `See all ${past.length} past talks`}
             </Link>
           </div>
-          <PastTalks events={past.slice(0, RECENT_TALKS)} />
+          <PastTalks events={past.slice(0, RECENT_TALKS)} loading={state.loading} count={RECENT_TALKS} />
         </section>
       )}
       <NewsletterSignup />

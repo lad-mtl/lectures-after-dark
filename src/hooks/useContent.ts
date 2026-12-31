@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { refreshEventDates } from "../lib/eventDates.ts";
-import type { PublicEvent } from "../types/content";
+import { archiveEvents, filterEvents, type ArchiveTopic } from "../lib/siteContent";
+import type { PublicEvent, SpeakerData } from "../types/content";
 
 type Resource = "events" | "speakers" | "topics" | "team-members";
 interface ContentState<T> {
@@ -52,4 +53,24 @@ export function useContent<T>(resource: Resource): ContentState<T> {
 export function useEvents() {
   const { data: events, ...state } = useContent<PublicEvent>("events");
   return { events, ...state };
+}
+
+export function useLineup() {
+  const state = useEvents();
+  const speakers = useContent<SpeakerData>("speakers");
+  const topics = useContent<ArchiveTopic>("topics");
+  const events = archiveEvents(state.events, speakers.data, topics.data);
+  const upcoming = filterEvents(events, {
+    upcoming: true,
+    search: "",
+    topic: "",
+    year: "",
+  });
+  return {
+    ...state,
+    events,
+    upcoming,
+    loading: state.loading || (!state.error && (speakers.loading || topics.loading)),
+    filtersUnavailable: speakers.error || topics.error,
+  };
 }

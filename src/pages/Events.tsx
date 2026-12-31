@@ -6,15 +6,13 @@ import { PageHeader } from "../components/PageHeader";
 import { PastTalks } from "../components/PastTalks";
 import { UpcomingTalks } from "../components/UpcomingTalks";
 import { topicCategories } from "../data/topicCategories";
-import { useContent, useEvents } from "../hooks/useContent";
+import { useEvents, useLineup } from "../hooks/useContent";
 import { eventYear } from "../lib/eventDates";
 import {
-  archiveEvents,
   eventbriteUrl,
   filterEvents,
-  type ArchiveTopic,
 } from "../lib/siteContent";
-import type { PublicEvent, SpeakerData } from "../types/content";
+import type { PublicEvent } from "../types/content";
 
 const filterKeys = ["search", "topic", "category", "year"];
 
@@ -153,16 +151,7 @@ function Archive({
 }
 
 export function Events() {
-  const state = useEvents();
-  const speakers = useContent<SpeakerData>("speakers");
-  const topics = useContent<ArchiveTopic>("topics");
-  const events = archiveEvents(state.events, speakers.data, topics.data);
-  const upcoming = filterEvents(events, {
-    upcoming: true,
-    search: "",
-    topic: "",
-    year: "",
-  });
+  const state = useLineup();
   return (
     <>
       <div className="lad-container">
@@ -171,12 +160,12 @@ export function Events() {
         </PageHeader>
         {state.stale && <ContentState {...state} />}
       </div>
-      <UpcomingTalks state={state} events={upcoming} />
+      <UpcomingTalks state={state} events={state.upcoming} />
       {!state.error && (
         <Archive
-          events={events}
-          loading={state.loading || speakers.loading || topics.loading}
-          filtersUnavailable={speakers.error || topics.error}
+          events={state.events}
+          loading={state.loading}
+          filtersUnavailable={state.filtersUnavailable}
         />
       )}
       <NewsletterSignup />

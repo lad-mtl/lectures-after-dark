@@ -4,7 +4,7 @@ import { Hero } from "../components/Hero";
 import { NewsletterSignup } from "../components/NewsletterSignup";
 import { PastTalks } from "../components/PastTalks";
 import { UpcomingTalks } from "../components/UpcomingTalks";
-import { useEvents } from "../hooks/useContent";
+import { useLineup } from "../hooks/useContent";
 import { lineupMonth } from "../lib/lineup";
 import { filterEvents } from "../lib/siteContent";
 
@@ -84,8 +84,8 @@ function EveningSection() {
 }
 
 export default function Home() {
-  const state = useEvents();
-  const upcoming = filterEvents(state.events, { ...noFilters, upcoming: true });
+  const state = useLineup();
+  const { upcoming } = state;
   const past = filterEvents(state.events, { ...noFilters, upcoming: false });
   return (
     <>
